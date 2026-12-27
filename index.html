@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 41 — مختبر الهندسة الزراعية وهندسة الري | Agricultural &amp; Irrigation Engineering Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: FAO-56 Penman–Monteith ET0 كاملة، احتياج محصول Kc وغسيل أملاح، موازنة ماء تربة TAW/RAW ومحاكاة يومية، ري بالتنقيط Hazen–Williams وChristiansen، رش ومحور مركزي، مضخة وTDH وطاقة وشمسية مبسّطة موسومة، صرف Hooghoudt مبسّط موسوم، استجابة غلة FAO Ky، وCSV طقس يومي صارم. نماذج مبسّطة/تجريبية موسومة وحدود موثقة — تعليمي ليس تصميم ري نهائياً. المطور مرتضى / Developer Mortada. | Interactive university lab: full FAO-56 Penman-Monteith ET0, Kc crop requirement and salt leaching, soil-water TAW/RAW balance with daily simulation, drip Hazen-Williams and Christiansen uniformity, sprinkler/centre pivot, pump TDH, energy and labelled simplified solar sizing, labelled simplified Hooghoudt drainage, FAO Ky yield response, and strict daily-weather CSV. Simplified/empirical models labelled with documented limits — educational, not final irrigation design. Developer Mortada.">
+<style>
+
+:root{--bg:#050b18;--bg2:#0a1428;--card:rgba(16,30,58,.72);--line:rgba(56,225,255,.28);--txt:#eaf6ff;--mut:#9fc3dd;--em:#34ffb2;--cy:#38e1ff;--vi:#8a7dff;--pk:#ff5ea8;--warn:#ffd166;--bad:#ff7b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#10294f 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--txt);line-height:1.65}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 60px}
+a{color:var(--cy)}h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.2em 0;line-height:1.25}
+h2{font-size:clamp(1.2rem,3.4vw,1.7rem);margin:.2em 0 .4em}h3{margin:.6em 0 .3em}
+#langBtn{flex:none;position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:50;display:flex;gap:4px;flex-wrap:nowrap;align-items:center;padding:6px 8px;background:rgba(6,14,30,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;max-width:100%}
+.navlinks{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(56,225,255,.6) transparent;align-items:center}
+.navlinks::-webkit-scrollbar{height:6px}.navlinks::-webkit-scrollbar-thumb{background:rgba(56,225,255,.55);border-radius:3px}
+nav a{text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px;white-space:nowrap}
+nav button{min-height:40px;white-space:nowrap}
+nav a:hover{background:rgba(56,225,255,.14)}
+.brand{font-weight:900;letter-spacing:.05em;color:var(--em);font-size:.9rem;white-space:nowrap;flex:none}
+button,.btn{background:linear-gradient(90deg,#0e5f4a,#0b4a6e,#3b2f7a);color:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:.95rem;font-family:inherit}
+button:hover{filter:brightness(1.25)}button:disabled{opacity:.55;cursor:wait}
+.hero{text-align:center;padding:24px 10px 8px}
+.hero .sub{color:var(--mut);max-width:880px;margin:8px auto}
+.badge{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--em);font-weight:800;font-size:.85rem;background:rgba(52,255,178,.08)}
+.warnbox{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.08);border-radius:14px;padding:10px 14px;margin:14px auto;max-width:980px;color:#ffe9b8;font-size:.94rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:12px}
+.kpi{background:rgba(10,24,48,.85);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;min-width:0}
+.kpi .lab{color:var(--mut);font-size:.82rem;font-weight:700}
+.kpi .val{font-size:1.4rem;font-weight:900;color:var(--em);direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+.kpi .unit{color:var(--mut);font-size:.78rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:12px 0}
+label{display:block;font-size:.88rem;font-weight:700;color:var(--mut)}
+input,textarea,select{width:100%;margin-top:4px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(4,12,26,.9);color:var(--txt);font-size:1rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cy)}
+textarea{min-height:150px;font-family:Consolas,monospace;direction:ltr;text-align:left;font-size:1rem}
+.out{background:rgba(4,12,26,.75);border:1px solid rgba(52,255,178,.35);border-radius:14px;padding:12px 14px;margin-top:12px;white-space:pre-wrap;font-family:Consolas,monospace;font-size:.92rem;overflow-x:auto}
+.out .num{direction:ltr;unicode-bidi:embed}
+.err{color:var(--bad);font-weight:800}
+.note{color:var(--mut);font-size:.92rem}
+.eq{direction:ltr;text-align:left;background:rgba(138,125,255,.10);border:1px solid rgba(138,125,255,.4);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;overflow-x:auto;white-space:pre-wrap;font-size:.9rem}
+canvas.chart{width:100%;height:260px;display:block;background:rgba(4,12,26,.7);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.tblwrap{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem;min-width:420px}
+th,td{border:1px solid rgba(56,225,255,.22);padding:6px 8px;text-align:center;direction:ltr}
+th{background:rgba(56,225,255,.12)}
+.log{max-height:170px;overflow:auto;font-size:.88rem;color:var(--mut);font-family:Consolas,monospace;white-space:pre-wrap}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:99;background:#0b4a6e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;transition:top .2s}
+.skip:focus{top:0}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{outline:2px solid var(--bad);border-color:var(--bad)}
+footer{text-align:center;color:var(--mut);padding:26px 10px;border-top:1px solid var(--line);margin-top:30px;overflow-wrap:anywhere}
+footer a{font-weight:800;display:inline-flex;align-items:center;min-height:40px;padding:6px 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.steps{text-align:start;max-width:980px;margin:8px auto;padding-inline-start:24px;color:var(--mut);font-size:.92rem;line-height:1.55}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:90;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:radial-gradient(circle at 32% 28%,#ff8a8a,#e01e2b 55%,#8f0d18);cursor:pointer;box-shadow:0 10px 30px rgba(224,30,43,.5);padding:0}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;top:6px;left:4px;width:7px;height:9px;background:#141414;border-radius:50%}
+#sabPanel{position:fixed;bottom:94px;inset-inline-end:18px;z-index:91;width:min(380px,calc(100vw - 36px));max-height:min(70vh,calc(100dvh - 110px));display:none;flex-direction:column;background:rgba(8,18,38,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{padding:12px 16px;font-weight:900;background:linear-gradient(90deg,rgba(224,30,43,.35),rgba(56,225,255,.18));display:flex;justify-content:space-between;align-items:center}
+#sabMsgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:60px;flex:1 1 auto}
+.msg{padding:8px 12px;border-radius:14px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}
+.msg.me{align-self:flex-end;background:rgba(56,225,255,.18)}
+.msg.bot{align-self:flex-start;background:rgba(52,255,178,.12)}
+#sabSug{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabSug button{font-size:.82rem;padding:9px 12px;border-radius:999px;min-height:40px}
+#sabForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);flex:none}
+@media(max-height:500px){#sabPanel{bottom:10px;max-height:calc(100dvh - 20px)}#sabMsgs{min-height:0}#sabBtn{bottom:10px}}
+#sabInput{flex:1;margin:0;min-width:0}
+::placeholder{color:#b9d6ea;opacity:1}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(max-width:480px){html{scroll-padding-top:112px}.wrap{padding:8px 10px 60px}.card{padding:14px;margin:12px 0}nav{gap:4px;padding:5px 6px;flex-wrap:wrap}nav a{font-size:.82rem;padding:8px 7px}.brand{font-size:.68rem;letter-spacing:.02em;flex:1 1 150px;min-width:0;white-space:normal;line-height:1.3;order:1}#langBtn{order:2}.navlinks{order:3;flex:1 1 100%}button{padding:8px 10px}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:9px 6px}.kpi .val{font-size:1.05rem}.hero{padding:6px 2px 0}.hero .sub{font-size:.86rem;line-height:1.5;margin:5px auto}h1{font-size:1.35rem;line-height:1.2}.hero .note{margin:4px 0;font-size:.85rem}.badge{font-size:.76rem;padding:2px 9px}.warnbox{margin:6px auto;padding:7px 9px;font-size:.82rem;line-height:1.5}.steps{font-size:.84rem;line-height:1.45;margin:6px auto}#dash .note{font-size:.85rem;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:normal;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:190px;min-height:180px;margin:10px 0 6px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+html[lang="en"] .mz-scene .mz-cap{letter-spacing:.16em}
+.mz-scene{background:radial-gradient(120% 160% at 50% 0%,rgba(16,110,60,.45),rgba(20,60,110,.5) 45%,rgba(4,10,26,.94) 78%)}
+.mz-offscreen{animation:none!important}
+.tblwrap:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input[type=file]{min-height:40px}
+
+
+</style>
+<style>
+.ic{width:26px;height:26px;vertical-align:-6px;transition:transform .25s}
+button{min-height:40px;min-width:40px}
+.tblwrap{max-height:420px;overflow:auto}
+svg.ic:hover{transform:scale(1.3) rotate(10deg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<nav aria-label="أقسام مختبر الهندسة الزراعية وهندسة الري" data-aria-ar="أقسام مختبر الهندسة الزراعية وهندسة الري" data-aria-en="Agricultural and irrigation engineering lab sections">
+<span class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<div class="navlinks">
+<a href="#dash" data-ar="اللوحة" data-en="Dashboard">اللوحة</a>
+<a href="#et0" data-ar="ET0" data-en="ET0">ET0</a>
+<a href="#crop" data-ar="المحصول" data-en="Crop">المحصول</a>
+<a href="#soil" data-ar="التربة" data-en="Soil">التربة</a>
+<a href="#drip" data-ar="التنقيط" data-en="Drip">التنقيط</a>
+<a href="#sprinkler" data-ar="الرش" data-en="Sprinkler">الرش</a>
+<a href="#pump" data-ar="المضخة" data-en="Pump">المضخة</a>
+<a href="#drain" data-ar="الصرف والغلة" data-en="Drainage &amp; yield">الصرف والغلة</a>
+<a href="#csv" data-ar="CSV الطقس" data-en="Weather CSV">CSV الطقس</a>
+<a href="#refs" data-ar="المراجع" data-en="References">المراجع</a>
+</div>
+<button id="langBtn" type="button" lang="en">English</button>
+</nav>
+<noscript><div class="warnbox">⚠ هذا المختبر يحتاج JavaScript للحسابات الحية — فعّله في متصفحك. / This lab needs JavaScript for live calculations — please enable it in your browser.</div></noscript>
+<main id="main" tabindex="-1">
+<header class="hero">
+<span class="badge">LAB 41 · Developer: MURTAZA</span>
+<h1 data-ar="مختبر الهندسة الزراعية وهندسة الري" data-en="Agricultural &amp; Irrigation Engineering Lab">مختبر الهندسة الزراعية وهندسة الري</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية في المتصفح: تبخر-نتح مرجعي FAO-56 Penman–Monteith كامل (إشعاع فلكي Ra وصافٍ Rso وقصير Rns وطويل Rnl وميل Δ وثابت γ)، احتياج محصول بمعامل Kc ومراحل نمو ومطر فعّال ومتطلب غسيل أملاح، موازنة ماء تربة (TAW/RAW وعمق وفاصل ري ومحاكاة يومية ومعامل إجهاد Ks)، ري بالتنقيط (تصريف منقّط بأس ضغط وفقد Hazen–Williams بمعامل Christiansen F وانتظام EU/CU)، رش ومحور مركزي، مضخة وأنبوب (TDH وقدرة وكلفة طاقة وتحجيم شمسي مبسّط موسوم)، صرف وملوحة (Hooghoudt مبسّط موسوم)، استجابة غلة FAO Ky وإنتاجية ماء، وCSV طقس يومي صارم بسلسلة ET0. كل النتائج محسوبة حياً من القيم في الحقول — القيم عند الفتح أمثلة تعليمية موسومة عدّلها لبياناتك، ولا نتائج مكتوبة سلفاً." data-en="An interactive university lab with real in-browser calculations: full FAO-56 Penman–Monteith reference evapotranspiration (extraterrestrial Ra, clear-sky Rso, shortwave Rns, longwave Rnl, slope Δ and psychrometric constant γ), crop requirement with Kc growth stages, effective rain and salt-leaching requirement, soil-water balance (TAW/RAW, irrigation depth and interval, daily simulation, stress coefficient Ks), drip irrigation (pressure-exponent emitter discharge, Hazen–Williams friction with Christiansen F, EU/CU uniformity), sprinkler and centre pivot, pump and pipe (TDH, power, energy cost, labelled simplified solar sizing), drainage and salinity (labelled simplified Hooghoudt), FAO Ky yield response and water productivity, and strict daily-weather CSV with an ET0 series. Every result is computed live from the field values — values on open are labelled educational examples to edit to your data, with no hard-coded results.">مختبر جامعي تفاعلي بحسابات حقيقية في المتصفح: تبخر-نتح مرجعي FAO-56 Penman–Monteith كامل (إشعاع فلكي Ra وصافٍ Rso وقصير Rns وطويل Rnl وميل Δ وثابت γ)، احتياج محصول بمعامل Kc ومراحل نمو ومطر فعّال ومتطلب غسيل أملاح، موازنة ماء تربة (TAW/RAW وعمق وفاصل ري ومحاكاة يومية ومعامل إجهاد Ks)، ري بالتنقيط (تصريف منقّط بأس ضغط وفقد Hazen–Williams بمعامل Christiansen F وانتظام EU/CU)، رش ومحور مركزي، مضخة وأنبوب (TDH وقدرة وكلفة طاقة وتحجيم شمسي مبسّط موسوم)، صرف وملوحة (Hooghoudt مبسّط موسوم)، استجابة غلة FAO Ky وإنتاجية ماء، وCSV طقس يومي صارم بسلسلة ET0. كل النتائج محسوبة حياً من القيم في الحقول — القيم عند الفتح أمثلة تعليمية موسومة عدّلها لبياناتك، ولا نتائج مكتوبة سلفاً.</p>
+<p class="note"><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<div class="warnbox" data-ar="⚠ تعليمي فقط: ليس تصميم ري نهائياً ولا جدولة ري ميدانية ولا تصميم صرف/مضخة للإنشاء ولا مطابقة أي كود. النماذج المبسّطة/التجريبية (تقدير Rs من السطوع، انجراف الرش، التحجيم الشمسي، Hooghoudt) موسومة صراحة وحدودها موثقة داخل كل قسم، والعيّنة الاصطناعية موسومة، ولا قياسات حقيقية مدّعاة لأي نموذج." data-en="⚠ Educational only: not final irrigation design, not field irrigation scheduling, not drainage/pump construction design, and not compliance with any code. Simplified/empirical models (Rs estimated from sunshine, sprinkler drift, solar sizing, Hooghoudt) are explicitly labelled with limits documented in each section, the synthetic sample is labelled, and no real measurements are claimed for any model.">⚠ تعليمي فقط: ليس تصميم ري نهائياً ولا جدولة ري ميدانية ولا تصميم صرف/مضخة للإنشاء ولا مطابقة أي كود. النماذج المبسّطة/التجريبية (تقدير Rs من السطوع، انجراف الرش، التحجيم الشمسي، Hooghoudt) موسومة صراحة وحدودها موثقة داخل كل قسم، والعيّنة الاصطناعية موسومة، ولا قياسات حقيقية مدّعاة لأي نموذج.</div>
+<ol class="steps">
+<li data-ar="غيّر أي قيمة في الأقسام الثمانية — اللوحة والرسوم تتحدث فوراً." data-en="Change any value in the eight sections — dashboard and charts update instantly.">غيّر أي قيمة في الأقسام الثمانية — اللوحة والرسوم تتحدث فوراً.</li>
+<li data-ar="الصق CSV طقس يومي صارم (date,Tmax,Tmin,RH,wind,Rs,rain) أو ارفع ملفاً لحساب سلسلة ET0." data-en="Paste strict daily-weather CSV (date,Tmax,Tmin,RH,wind,Rs,rain) or upload a file to compute the ET0 series.">الصق CSV طقس يومي صارم (date,Tmax,Tmin,RH,wind,Rs,rain) أو ارفع ملفاً لحساب سلسلة ET0.</li>
+<li data-ar="صدّر النتائج CSV/JSON من أعلى اللوحة." data-en="Export results as CSV/JSON from the top of the dashboard.">صدّر النتائج CSV/JSON من أعلى اللوحة.</li>
+<li data-ar="اسأل صابونة AI (الكرة الحمراء) عن أي قسم أو سؤال عام." data-en="Ask Sabouna AI (red ball) about any section or any general question.">اسأل صابونة AI (الكرة الحمراء) عن أي قسم أو سؤال عام.</li>
+</ol>
+</header>
+
+<section class="card" id="dash">
+<h2 data-ar="📊 لوحة التحكم الحية — 18 مؤشراً محسوباً" data-en="📊 Live dashboard — 18 computed indicators">📊 لوحة التحكم الحية — 18 مؤشراً محسوباً</h2>
+<p class="note" data-ar="المؤشرات من الأقسام السبعة الأولى وتتحدث فوراً مع مدخلاتها (قسم CSV يعرض مجاميعه داخله). القيمة «—» تعني مدخلاً غير صالح في قسمها أو قيمة غير معرّفة (مثل فاصل عند NIR=0). القيم عند الفتح أمثلة تعليمية موسومة، وعيّنة CSV اصطناعية موسومة. مؤشر تباعد المصارف مبسّط موسوم — ليس قياساً ولا مطابقة كود." data-en="Indicators come from the first seven sections and update instantly with their inputs (the CSV section shows its totals inside it). “—” means an invalid input in its section or an undefined value (e.g. interval at NIR=0). Values on open are labelled educational examples, and the CSV sample is labelled synthetic. The drain-spacing indicator is labelled simplified — not a measurement and not code compliance.">المؤشرات من الأقسام السبعة الأولى وتتحدث فوراً مع مدخلاتها (قسم CSV يعرض مجاميعه داخله). القيمة «—» تعني مدخلاً غير صالح في قسمها أو قيمة غير معرّفة (مثل فاصل عند NIR=0). القيم عند الفتح أمثلة تعليمية موسومة، وعيّنة CSV اصطناعية موسومة. مؤشر تباعد المصارف مبسّط موسوم — ليس قياساً ولا مطابقة كود.</p>
+<div class="row">
+<button id="expCsv" type="button" data-ar="⬇ تصدير CSV" data-en="⬇ Export CSV">⬇ تصدير CSV</button>
+<button id="expJson" type="button" data-ar="⬇ تصدير JSON" data-en="⬇ Export JSON">⬇ تصدير JSON</button>
+</div>
+<div class="kpis" id="kpis"></div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<div class="log" id="eventLog" role="log" aria-label="سجل الأحداث" data-aria-ar="سجل الأحداث" data-aria-en="Event log"></div>
+<div class="vh" id="errAlert" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" id="et0">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg> <span data-ar="1) التبخر-نتح المرجعي FAO-56 Penman–Monteith" data-en="1) FAO-56 Penman–Monteith reference ET0">1) التبخر-نتح المرجعي FAO-56 Penman–Monteith</span></h2>
+<p class="note" data-ar="حدود النموذج: سطح عشب مرجعي افتراضي (ارتفاع 0.12m، ألبيدو 0.23، مقاومة سطح 70s/m) كما في FAO-56؛ G اليومي ≈ 0؛ ea من RHmean×es تقريب FAO عند غياب RHmax/RHmin (موسوم)؛ إن غاب Rs قُدّر من ساعات السطوع بمعادلة Ångström (as=0.25، bs=0.50) موسوماً تقديراً لا قياساً. ET0 مرجع مناخي لا احتياج محصول مباشر." data-en="Model limits: FAO-56 hypothetical grass reference surface (0.12 m height, albedo 0.23, surface resistance 70 s/m); daily G ≈ 0; ea from RHmean×es is the FAO approximation when RHmax/RHmin are absent (labelled); if Rs is absent it is estimated from sunshine hours by the Ångström relation (as=0.25, bs=0.50), labelled an estimate, not a measurement. ET0 is a climatic reference, not a direct crop requirement.">حدود النموذج: سطح عشب مرجعي افتراضي (ارتفاع 0.12m، ألبيدو 0.23، مقاومة سطح 70s/m) كما في FAO-56؛ G اليومي ≈ 0؛ ea من RHmean×es تقريب FAO عند غياب RHmax/RHmin (موسوم)؛ إن غاب Rs قُدّر من ساعات السطوع بمعادلة Ångström (as=0.25، bs=0.50) موسوماً تقديراً لا قياساً. ET0 مرجع مناخي لا احتياج محصول مباشر.</p>
+<p class="eq">ET0 = [0.408·Δ·(Rn−G) + γ·900/(T+273)·u2·(es−ea)] / [Δ + γ·(1+0.34·u2)]   (FAO-56 Eq.6)
+es(T)=0.6108·exp(17.27T/(T+237.3)) · Δ=4098·es(Tmean)/(Tmean+237.3)² · P=101.3·[(293−0.0065z)/293]^5.26 · γ=0.000665·P
+Ra=(1440/π)·0.0820·dr·[ωs·sinφ·sinδ + cosφ·cosδ·sinωs] · Rso=(0.75+2×10⁻⁵z)·Ra · Rns=(1−α)·Rs
+Rnl=4.903×10⁻⁹·[(TmaxK⁴+TminK⁴)/2]·(0.34−0.14√ea)·(1.35·Rs/Rso−0.35) · Rn=Rns−Rnl</p>
+<p class="note" data-ar="شرح: حدّا المعادلة إشعاعي وديناميكي هوائي؛ الرسم يفكك Rn إلى Rns وRnl ويعرض Ra/Rso. اترك Rs فارغاً لاستخدام تقدير السطوع الموسوم." data-en="Explanation: the two terms are radiative and aerodynamic; the chart decomposes Rn into Rns and Rnl and shows Ra/Rso. Leave Rs empty to use the labelled sunshine estimate.">شرح: حدّا المعادلة إشعاعي وديناميكي هوائي؛ الرسم يفكك Rn إلى Rns وRnl ويعرض Ra/Rso. اترك Rs فارغاً لاستخدام تقدير السطوع الموسوم.</p>
+<div class="grid">
+<label><span data-ar="حرارة عظمى Tmax (°C) — مثال" data-en="Tmax (°C) — example">حرارة عظمى Tmax (°C) — مثال</span><input id="wTmax" type="text" value="38"></label>
+<label><span data-ar="حرارة صغرى Tmin (°C)" data-en="Tmin (°C)">حرارة صغرى Tmin (°C)</span><input id="wTmin" type="text" value="24"></label>
+<label><span data-ar="رطوبة نسبية متوسطة RHmean (%)" data-en="Mean relative humidity RHmean (%)">رطوبة نسبية متوسطة RHmean (%)</span><input id="wRH" type="text" value="35"></label>
+<label><span data-ar="سرعة رياح u2 عند 2m (m/s)" data-en="Wind speed u2 at 2 m (m/s)">سرعة رياح u2 عند 2m (m/s)</span><input id="wU2" type="text" value="2.5"></label>
+<label><span data-ar="إشعاع شمسي Rs (MJ/m²/day) — فارغ = تقدير سطوع موسوم" data-en="Solar radiation Rs (MJ/m²/day) — empty = labelled sunshine estimate">إشعاع شمسي Rs (MJ/m²/day) — فارغ = تقدير سطوع موسوم</span><input id="wRs" type="text" value="26"></label>
+<label><span data-ar="ساعات سطوع فعلية n (h/day)" data-en="Actual sunshine hours n (h/day)">ساعات سطوع فعلية n (h/day)</span><input id="wSun" type="text" value="11"></label>
+<label><span data-ar="ارتفاع الموقع z (m)" data-en="Site elevation z (m)">ارتفاع الموقع z (m)</span><input id="wZ" type="text" value="35"></label>
+<label><span data-ar="خط عرض φ (°، شمال موجب)" data-en="Latitude φ (°, north positive)">خط عرض φ (°، شمال موجب)</span><input id="wLat" type="text" value="33.3"></label>
+<label><span data-ar="يوم السنة J (1–366)" data-en="Day of year J (1–366)">يوم السنة J (1–366)</span><input id="wJ" type="text" value="196"></label>
+<label><span data-ar="ألبيدو α (مرجع FAO = 0.23)" data-en="Albedo α (FAO reference = 0.23)">ألبيدو α (مرجع FAO = 0.23)</span><input id="wAlb" type="text" value="0.23"></label>
+</div>
+<div class="out" id="outEt0"></div>
+<canvas class="chart" id="chEt0" role="img" data-aria-ar="رسم تفكيك الإشعاع Ra وRso وRns وRnl وRn" data-aria-en="Radiation decomposition chart Ra, Rso, Rns, Rnl and Rn" aria-label="رسم تفكيك الإشعاع Ra وRso وRns وRnl وRn"></canvas>
+</section>
+
+<section class="card" id="crop">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#34ffb2" stroke-width="2" aria-hidden="true"><path d="M12 21V9M12 9C12 5 9 3 5 3c0 4 3 6 7 6zM12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg> <span data-ar="2) احتياج المحصول والغسيل" data-en="2) Crop requirement &amp; leaching">2) احتياج المحصول والغسيل</span></h2>
+<p class="note" data-ar="حدود النموذج: Kc مفرد بمراحل خطية (ابتدائية/تطور/وسطى/متأخرة) بلا تعديل مناخي محلي Kc(mid) ولا Kc مزدوج (Kcb+Ke)؛ المطر الفعّال مدخل منك لا نموذج SCS؛ متطلب الغسيل LR=ECw/(5·ECe−ECw) لطريقة ري سطحي/رش تقليدية (Ayers &amp; Westcot) ويفترض غسيلاً منتظماً؛ الاحتياج الإجمالي يقسم على كفاءة التطبيق فقط." data-en="Model limits: single Kc with linear stages (initial/development/mid/late), no local-climate Kc(mid) adjustment and no dual Kc (Kcb+Ke); effective rain is your input, not an SCS model; leaching requirement LR=ECw/(5·ECe−ECw) is for conventional surface/sprinkler irrigation (Ayers &amp; Westcot) assuming uniform leaching; gross requirement divides by application efficiency only.">حدود النموذج: Kc مفرد بمراحل خطية (ابتدائية/تطور/وسطى/متأخرة) بلا تعديل مناخي محلي Kc(mid) ولا Kc مزدوج (Kcb+Ke)؛ المطر الفعّال مدخل منك لا نموذج SCS؛ متطلب الغسيل LR=ECw/(5·ECe−ECw) لطريقة ري سطحي/رش تقليدية (Ayers &amp; Westcot) ويفترض غسيلاً منتظماً؛ الاحتياج الإجمالي يقسم على كفاءة التطبيق فقط.</p>
+<p class="eq">ETc = Kc(stage)·ET0 · NIR[mm/day] = max(ETc − Peff, 0) · LR = ECw/(5·ECe − ECw)
+GIR[mm/day] = NIR / [(1−LR)·Ea] · Volume[m³/ha/day] = 10·GIR</p>
+<p class="note" data-ar="شرح: اختر مرحلة النمو فيُستكمل Kc خطياً داخل مرحلة التطور/المتأخرة حسب كسر التقدم؛ الرسم يعرض منحنى Kc عبر الموسم ونقطة اليوم الحالي." data-en="Explanation: choose the growth stage; Kc is linearly interpolated inside development/late stages by progress fraction; the chart shows the seasonal Kc curve and today's point.">شرح: اختر مرحلة النمو فيُستكمل Kc خطياً داخل مرحلة التطور/المتأخرة حسب كسر التقدم؛ الرسم يعرض منحنى Kc عبر الموسم ونقطة اليوم الحالي.</p>
+<div class="grid">
+<label><span data-ar="Kc ابتدائية" data-en="Kc initial">Kc ابتدائية</span><input id="cKcIni" type="text" value="0.60"></label>
+<label><span data-ar="Kc وسطى" data-en="Kc mid">Kc وسطى</span><input id="cKcMid" type="text" value="1.15"></label>
+<label><span data-ar="Kc نهاية" data-en="Kc end">Kc نهاية</span><input id="cKcEnd" type="text" value="0.80"></label>
+<label><span data-ar="مرحلة النمو" data-en="Growth stage">مرحلة النمو</span><select id="cStage">
+<option value="ini" data-ar="ابتدائية" data-en="Initial">ابتدائية</option>
+<option value="dev" data-ar="تطور" data-en="Development">تطور</option>
+<option value="mid" selected data-ar="وسطى" data-en="Mid-season">وسطى</option>
+<option value="late" data-ar="متأخرة" data-en="Late season">متأخرة</option>
+</select></label>
+<label><span data-ar="كسر تقدم المرحلة (0–1)" data-en="Stage progress fraction (0–1)">كسر تقدم المرحلة (0–1)</span><input id="cProg" type="text" value="0.5"></label>
+<label><span data-ar="مطر فعّال Peff (mm/day)" data-en="Effective rain Peff (mm/day)">مطر فعّال Peff (mm/day)</span><input id="cPeff" type="text" value="1.0"></label>
+<label><span data-ar="كفاءة تطبيق Ea (%)" data-en="Application efficiency Ea (%)">كفاءة تطبيق Ea (%)</span><input id="cEa" type="text" value="85"></label>
+<label><span data-ar="ملوحة ماء الري ECw (dS/m)" data-en="Irrigation water ECw (dS/m)">ملوحة ماء الري ECw (dS/m)</span><input id="cECw" type="text" value="1.2"></label>
+<label><span data-ar="عتبة ملوحة المحصول ECe (dS/m)" data-en="Crop salinity threshold ECe (dS/m)">عتبة ملوحة المحصول ECe (dS/m)</span><input id="cECe" type="text" value="2.5"></label>
+<label><span data-ar="مساحة الحقل (ha)" data-en="Field area (ha)">مساحة الحقل (ha)</span><input id="cArea" type="text" value="10"></label>
+</div>
+<div class="out" id="outCrop"></div>
+<canvas class="chart" id="chCrop" role="img" data-aria-ar="رسم منحنى Kc عبر مراحل النمو" data-aria-en="Kc curve across growth stages chart" aria-label="رسم منحنى Kc عبر مراحل النمو"></canvas>
+</section>
+
+<section class="card" id="soil">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8a7dff" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 13h18M3 18h18"/><path d="M7 8v5M14 13v5M10 3v5"/></svg> <span data-ar="3) موازنة ماء التربة والمحاكاة اليومية" data-en="3) Soil-water balance &amp; daily simulation">3) موازنة ماء التربة والمحاكاة اليومية</span></h2>
+<p class="note" data-ar="حدود النموذج: منطقة جذور واحدة متجانسة بلا صعود شعري ولا جريان سطحي مفصّل؛ التصريف العميق = فائض فوق السعة الحقلية فقط؛ Ks خطي FAO-56 (Ks=1 حتى RAW ثم ينحدر للصفر عند TAW)؛ المحاكاة تكرر ETc والمطر الفعّال الحاليين ثابتين كل يوم (سيناريو تعليمي موسوم لا توقع طقس) وتري عند بلوغ RAW بعمق صافٍ = الاستنزاف." data-en="Model limits: one homogeneous root zone, no capillary rise and no detailed runoff; deep percolation is only excess above field capacity; Ks is the FAO-56 linear form (Ks=1 up to RAW, then declining to zero at TAW); the simulation repeats today's ETc and effective rain constant every day (labelled educational scenario, not a weather forecast) and irrigates at RAW with net depth equal to depletion.">حدود النموذج: منطقة جذور واحدة متجانسة بلا صعود شعري ولا جريان سطحي مفصّل؛ التصريف العميق = فائض فوق السعة الحقلية فقط؛ Ks خطي FAO-56 (Ks=1 حتى RAW ثم ينحدر للصفر عند TAW)؛ المحاكاة تكرر ETc والمطر الفعّال الحاليين ثابتين كل يوم (سيناريو تعليمي موسوم لا توقع طقس) وتري عند بلوغ RAW بعمق صافٍ = الاستنزاف.</p>
+<p class="eq">TAW[mm] = 1000·(θFC−θWP)·Zr · RAW = p·TAW · Ks = 1 (Dr≤RAW) ; Ks=(TAW−Dr)/[(1−p)·TAW] (Dr&gt;RAW)
+Dr,i = Dr,i−1 − Peff − I_net + ETc,adj + DP · Interval[day] = RAW / NIR</p>
+<p class="note" data-ar="شرح: الاستنزاف Dr يبدأ من القيمة المدخلة؛ المحاكاة اليومية تعرض Dr وخطي RAW/TAW وأيام الري، وتحسب مجموع الري والتصريف العميق وأدنى Ks." data-en="Explanation: depletion Dr starts from your entered value; the daily simulation shows Dr with RAW/TAW lines and irrigation days, and totals irrigation, deep percolation and minimum Ks.">شرح: الاستنزاف Dr يبدأ من القيمة المدخلة؛ المحاكاة اليومية تعرض Dr وخطي RAW/TAW وأيام الري، وتحسب مجموع الري والتصريف العميق وأدنى Ks.</p>
+<div class="grid">
+<label><span data-ar="رطوبة سعة حقلية θFC (m³/m³)" data-en="Field capacity θFC (m³/m³)">رطوبة سعة حقلية θFC (m³/m³)</span><input id="sFC" type="text" value="0.32"></label>
+<label><span data-ar="نقطة ذبول θWP (m³/m³)" data-en="Wilting point θWP (m³/m³)">نقطة ذبول θWP (m³/m³)</span><input id="sWP" type="text" value="0.16"></label>
+<label><span data-ar="عمق جذور Zr (m)" data-en="Root depth Zr (m)">عمق جذور Zr (m)</span><input id="sZr" type="text" value="1.0"></label>
+<label><span data-ar="كسر استنزاف مسموح p = MAD (0–1)" data-en="Allowable depletion fraction p = MAD (0–1)">كسر استنزاف مسموح p = MAD (0–1)</span><input id="sP" type="text" value="0.50"></label>
+<label><span data-ar="استنزاف ابتدائي Dr0 (mm)" data-en="Initial depletion Dr0 (mm)">استنزاف ابتدائي Dr0 (mm)</span><input id="sDr0" type="text" value="30"></label>
+<label><span data-ar="أيام المحاكاة (1–120)" data-en="Simulation days (1–120)">أيام المحاكاة (1–120)</span><input id="sDays" type="text" value="30"></label>
+</div>
+<div class="out" id="outSoil"></div>
+<canvas class="chart" id="chSoil" role="img" data-aria-ar="رسم محاكاة استنزاف ماء التربة اليومية مع RAW وTAW" data-aria-en="Daily soil-water depletion simulation chart with RAW and TAW" aria-label="رسم محاكاة استنزاف ماء التربة اليومية مع RAW وTAW"></canvas>
+</section>
+
+<section class="card" id="drip">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z"/></svg> <span data-ar="4) الري بالتنقيط" data-en="4) Drip irrigation">4) الري بالتنقيط</span></h2>
+<p class="note" data-ar="حدود النموذج: خط جانبي مستوٍ بلا ميل ولا فقد موضعي ولا تغير قطر؛ Hazen–Williams تجريبي للماء بدرجة حرارة عادية؛ F تقريب Christiansen لخط متعدد المنافذ متساوية التباعد والتصريف؛ EU/CU من قياساتك المدخلة فقط (لا قياس ميداني مدّعى؛ الربع الأدنى = متوسط أدنى ⌊n/4⌋ قياساً)؛ زمن التشغيل لعمق صافٍ مطلوب بمعدل إضافة المنقّط." data-en="Model limits: level lateral, no slope, minor losses or diameter change; Hazen–Williams is empirical for water at normal temperature; F is the Christiansen approximation for equally spaced equal-discharge outlets; EU/CU come only from your entered measurements (no field measurement claimed; low quarter = mean of lowest ⌊n/4⌋ measurements); runtime is for the required net depth at the emitter application rate.">حدود النموذج: خط جانبي مستوٍ بلا ميل ولا فقد موضعي ولا تغير قطر؛ Hazen–Williams تجريبي للماء بدرجة حرارة عادية؛ F تقريب Christiansen لخط متعدد المنافذ متساوية التباعد والتصريف؛ EU/CU من قياساتك المدخلة فقط (لا قياس ميداني مدّعى؛ الربع الأدنى = متوسط أدنى ⌊n/4⌋ قياساً)؛ زمن التشغيل لعمق صافٍ مطلوب بمعدل إضافة المنقّط.</p>
+<p class="eq">q = q0·(h/h0)^x · hf = 10.67·L·Q^1.852/(C^1.852·d^4.87)  (SI: Q m³/s, d m) · hf,lat = F·hf
+F = 1/(m+1) + 1/(2N) + √(m−1)/(6N²), m=1.852 · CU = 100·[1 − Σ|qi−q̄|/(N·q̄)] · EU = 100·q_low-quarter/q̄
+Rate[mm/h] = q[L/h]/(Se·Sl) · Runtime[h] = Depth[mm]/Rate</p>
+<p class="note" data-ar="شرح: قياسات التصريف قائمة أرقام مفصولة بفواصل (L/h) من اختبار علب/أسطوانات تجريه أنت؛ الرسم أعمدة القياسات وخط المتوسط ومتوسط الربع الأدنى." data-en="Explanation: discharge measurements are a comma-separated list (L/h) from a catch test you run; the chart shows measurement bars with mean and low-quarter mean lines.">شرح: قياسات التصريف قائمة أرقام مفصولة بفواصل (L/h) من اختبار علب/أسطوانات تجريه أنت؛ الرسم أعمدة القياسات وخط المتوسط ومتوسط الربع الأدنى.</p>
+<div class="grid">
+<label><span data-ar="تصريف اسمي q0 (L/h)" data-en="Nominal emitter discharge q0 (L/h)">تصريف اسمي q0 (L/h)</span><input id="dQ0" type="text" value="4"></label>
+<label><span data-ar="ضغط اسمي h0 (m)" data-en="Nominal head h0 (m)">ضغط اسمي h0 (m)</span><input id="dH0" type="text" value="10"></label>
+<label><span data-ar="ضغط تشغيل h (m)" data-en="Operating head h (m)">ضغط تشغيل h (m)</span><input id="dH" type="text" value="10"></label>
+<label><span data-ar="أس منقّط x (0–1)" data-en="Emitter exponent x (0–1)">أس منقّط x (0–1)</span><input id="dX" type="text" value="0.5"></label>
+<label><span data-ar="تباعد منقّطات Se (m)" data-en="Emitter spacing Se (m)">تباعد منقّطات Se (m)</span><input id="dSe" type="text" value="0.4"></label>
+<label><span data-ar="تباعد خطوط جانبية Sl (m)" data-en="Lateral spacing Sl (m)">تباعد خطوط جانبية Sl (m)</span><input id="dSl" type="text" value="1.0"></label>
+<label><span data-ar="طول خط جانبي L (m)" data-en="Lateral length L (m)">طول خط جانبي L (m)</span><input id="dL" type="text" value="50"></label>
+<label><span data-ar="قطر داخلي d (mm)" data-en="Inside diameter d (mm)">قطر داخلي d (mm)</span><input id="dD" type="text" value="16"></label>
+<label><span data-ar="معامل Hazen–Williams C" data-en="Hazen–Williams C">معامل Hazen–Williams C</span><input id="dC" type="text" value="140"></label>
+<label><span data-ar="عمق صافٍ مطلوب (mm)" data-en="Required net depth (mm)">عمق صافٍ مطلوب (mm)</span><input id="dDepth" type="text" value="40"></label>
+<label style="grid-column:1/-1"><span data-ar="قياسات تصريف منقّطات (L/h، مفصولة بفواصل) — مثال تعليمي" data-en="Emitter discharge measurements (L/h, comma-separated) — educational example">قياسات تصريف منقّطات (L/h، مفصولة بفواصل) — مثال تعليمي</span><input id="dMeas" type="text" value="3.9,4.0,4.1,3.8,4.0,3.7,4.2,3.9"></label>
+</div>
+<div class="out" id="outDrip"></div>
+<canvas class="chart" id="chDrip" role="img" data-aria-ar="رسم قياسات تصريف المنقّطات ومتوسطها وربعها الأدنى" data-aria-en="Emitter discharge measurements chart with mean and low quarter" aria-label="رسم قياسات تصريف المنقّطات ومتوسطها وربعها الأدنى"></canvas>
+</section>
+
+<section class="card" id="sprinkler">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="2" aria-hidden="true"><path d="M12 21v-6M5 15a7 7 0 0 1 14 0"/><path d="M4 9l-1-3M8 6L7 3M12 5V2M16 6l1-3M20 9l1-3"/></svg> <span data-ar="5) الرش والمحور المركزي" data-en="5) Sprinkler &amp; centre pivot">5) الرش والمحور المركزي</span></h2>
+<p class="note" data-ar="حدود النموذج: فوهة مثالية بمعامل تصريف Cd ثابت؛ معدل ترسيب متوسط على مساحة التباعد بلا نمط توزيع فعلي؛ CU من قياسات علب تجميع مدخلة فقط؛ كفاءة الإضافة هنا تستبعد الانجراف (يُخصم منفصلاً) والانجراف تجريبي موسوم: انجراف ≈ k·u (k مدخل منك، % لكل m/s، يُقصّ عند 100% مع تنبيه) تقدير تعليمي لا معادلة معيارية ولا قياس؛ زمن دورة المحور من عمق/معدل ترسيب فعّال." data-en="Model limits: ideal nozzle with constant discharge coefficient Cd; mean application rate over spacing area with no real distribution pattern; CU only from entered catch-can measurements; application efficiency here excludes drift (deducted separately) and drift is labelled empirical: drift ≈ k·u (k entered by you, % per m/s, capped at 100% with a warning) is an educational estimate, not a standard equation or measurement; pivot revolution time from depth over effective application rate.">حدود النموذج: فوهة مثالية بمعامل تصريف Cd ثابت؛ معدل ترسيب متوسط على مساحة التباعد بلا نمط توزيع فعلي؛ CU من قياسات علب تجميع مدخلة فقط؛ كفاءة الإضافة هنا تستبعد الانجراف (يُخصم منفصلاً) والانجراف تجريبي موسوم: انجراف ≈ k·u (k مدخل منك، % لكل m/s، يُقصّ عند 100% مع تنبيه) تقدير تعليمي لا معادلة معيارية ولا قياس؛ زمن دورة المحور من عمق/معدل ترسيب فعّال.</p>
+<p class="eq">q[m³/s] = Cd·(π(d[mm]/1000)²/4)·√(2gH) · q[m³/h]=3600·q · Rate[mm/h] = 1000·q[m³/h]/(S_l·S_m) · CU = 100·[1 − Σ|xi−x̄|/(n·x̄)]
+Drift% ≈ k_drift·u  (تجريبي موسوم / labelled empirical) · EffRate = Rate·(Ea/100)·(1−Drift/100) · Pivot time[h] = Depth/EffRate</p>
+<p class="note" data-ar="شرح: قياسات علب التجميع أعماق mm مفصولة بفواصل؛ الرسم أعمدتها وخط المتوسط، ويقارن معدل الترسيب بمعدل ارتشاح التربة المدخل لتحذير جريان سطحي." data-en="Explanation: catch-can measurements are depths in mm, comma-separated; the chart shows their bars and mean line, and application rate is compared with your entered soil intake rate for a runoff warning.">شرح: قياسات علب التجميع أعماق mm مفصولة بفواصل؛ الرسم أعمدتها وخط المتوسط، ويقارن معدل الترسيب بمعدل ارتشاح التربة المدخل لتحذير جريان سطحي.</p>
+<div class="grid">
+<label><span data-ar="قطر فوهة d (mm)" data-en="Nozzle diameter d (mm)">قطر فوهة d (mm)</span><input id="pD" type="text" value="4"></label>
+<label><span data-ar="معامل تصريف Cd (0–1)" data-en="Discharge coefficient Cd (0–1)">معامل تصريف Cd (0–1)</span><input id="pCd" type="text" value="0.95"></label>
+<label><span data-ar="ضغط فوهة H (m)" data-en="Nozzle head H (m)">ضغط فوهة H (m)</span><input id="pH" type="text" value="30"></label>
+<label><span data-ar="تباعد على الخط Sl (m)" data-en="Spacing along line Sl (m)">تباعد على الخط Sl (m)</span><input id="pSl" type="text" value="12"></label>
+<label><span data-ar="تباعد بين الخطوط Sm (m)" data-en="Spacing between lines Sm (m)">تباعد بين الخطوط Sm (m)</span><input id="pSm" type="text" value="12"></label>
+<label><span data-ar="معدل ارتشاح تربة (mm/h)" data-en="Soil intake rate (mm/h)">معدل ارتشاح تربة (mm/h)</span><input id="pIntake" type="text" value="10"></label>
+<label><span data-ar="كفاءة إضافة Ea (%)" data-en="Application efficiency Ea (%)">كفاءة إضافة Ea (%)</span><input id="pEa" type="text" value="80"></label>
+<label><span data-ar="سرعة رياح أثناء الرش u (m/s)" data-en="Wind during sprinkling u (m/s)">سرعة رياح أثناء الرش u (m/s)</span><input id="pWind" type="text" value="3"></label>
+<label><span data-ar="معامل انجراف تجريبي k (% لكل m/s) — موسوم" data-en="Empirical drift coefficient k (% per m/s) — labelled">معامل انجراف تجريبي k (% لكل m/s) — موسوم</span><input id="pKdrift" type="text" value="2.0"></label>
+<label><span data-ar="عمق ريّة محور (mm)" data-en="Pivot application depth (mm)">عمق ريّة محور (mm)</span><input id="pDepth" type="text" value="15"></label>
+<label style="grid-column:1/-1"><span data-ar="قياسات علب تجميع (mm، مفصولة بفواصل) — مثال تعليمي" data-en="Catch-can depths (mm, comma-separated) — educational example">قياسات علب تجميع (mm، مفصولة بفواصل) — مثال تعليمي</span><input id="pMeas" type="text" value="14,15,13,16,15,14,12,15"></label>
+</div>
+<div class="out" id="outSpr"></div>
+<canvas class="chart" id="chSpr" role="img" data-aria-ar="رسم قياسات علب التجميع ومتوسطها" data-aria-en="Catch-can measurements chart with mean" aria-label="رسم قياسات علب التجميع ومتوسطها"></canvas>
+</section>
+
+<section class="card" id="pump">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ff5ea8" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 6v6l4 2M18 12h4M2 12h4"/></svg> <span data-ar="6) المضخة والأنبوب والطاقة" data-en="6) Pump, pipe &amp; energy">6) المضخة والأنبوب والطاقة</span></h2>
+<p class="note" data-ar="حدود النموذج: Hazen–Williams تجريبي بلا فقد موضعي إلا بدلاً مدخلاً منك؛ كفاءة كلية ثابتة بلا منحنى مضخة/نقطة تشغيل؛ التحجيم الشمسي مبسّط موسوم: طاقة يومية ÷ (ساعات شمس ذروة × نسبة أداء) بلا محاكاة إشعاع ساعية ولا بطاريات؛ كلفة الطاقة بسعر ثابت مدخل." data-en="Model limits: empirical Hazen–Williams with no minor losses except your entered allowance; constant overall efficiency with no pump curve/operating point; solar sizing is labelled simplified: daily energy ÷ (peak sun hours × performance ratio), no hourly irradiance simulation or batteries; energy cost at your constant entered price.">حدود النموذج: Hazen–Williams تجريبي بلا فقد موضعي إلا بدلاً مدخلاً منك؛ كفاءة كلية ثابتة بلا منحنى مضخة/نقطة تشغيل؛ التحجيم الشمسي مبسّط موسوم: طاقة يومية ÷ (ساعات شمس ذروة × نسبة أداء) بلا محاكاة إشعاع ساعية ولا بطاريات؛ كلفة الطاقة بسعر ثابت مدخل.</p>
+<p class="eq">hf = 10.67·L·Q^1.852/(C^1.852·d^4.87) · TDH = H_static + hf + H_minor + H_pressure
+P[kW] = 9.81·Q[m³/s]·TDH[m]/η · E_day = P·hours · PV[kWp] ≈ E_day/(PSH·PR)  (مبسّط موسوم / simplified, labelled)</p>
+<p class="note" data-ar="شرح: الرسم يفكك TDH إلى مكوناته؛ غيّر القطر لترى حساسية الفقد (d^-4.87)." data-en="Explanation: the chart decomposes TDH into its components; change diameter to see friction sensitivity (d^-4.87).">شرح: الرسم يفكك TDH إلى مكوناته؛ غيّر القطر لترى حساسية الفقد (d^-4.87).</p>
+<div class="grid">
+<label><span data-ar="تصريف Q (L/s)" data-en="Flow Q (L/s)">تصريف Q (L/s)</span><input id="uQ" type="text" value="20"></label>
+<label><span data-ar="طول أنبوب رئيسي L (m)" data-en="Mainline length L (m)">طول أنبوب رئيسي L (m)</span><input id="uL" type="text" value="500"></label>
+<label><span data-ar="قطر داخلي d (mm)" data-en="Inside diameter d (mm)">قطر داخلي d (mm)</span><input id="uD" type="text" value="150"></label>
+<label><span data-ar="معامل Hazen–Williams C" data-en="Hazen–Williams C">معامل Hazen–Williams C</span><input id="uC" type="text" value="140"></label>
+<label><span data-ar="رفع ساكن H_static (m)" data-en="Static lift H_static (m)">رفع ساكن H_static (m)</span><input id="uHs" type="text" value="20"></label>
+<label><span data-ar="ضغط تشغيل مطلوب (m)" data-en="Required operating pressure (m)">ضغط تشغيل مطلوب (m)</span><input id="uHp" type="text" value="10"></label>
+<label><span data-ar="بدل فقد موضعي (m)" data-en="Minor-loss allowance (m)">بدل فقد موضعي (m)</span><input id="uHm" type="text" value="2"></label>
+<label><span data-ar="كفاءة كلية مضخة+محرك η (%)" data-en="Overall pump+motor efficiency η (%)">كفاءة كلية مضخة+محرك η (%)</span><input id="uEta" type="text" value="65"></label>
+<label><span data-ar="ساعات تشغيل يومية (h/day)" data-en="Operating hours (h/day)">ساعات تشغيل يومية (h/day)</span><input id="uHours" type="text" value="10"></label>
+<label><span data-ar="سعر طاقة ($/kWh)" data-en="Energy price ($/kWh)">سعر طاقة ($/kWh)</span><input id="uPrice" type="text" value="0.10"></label>
+<label><span data-ar="ساعات شمس ذروة PSH (h/day)" data-en="Peak sun hours PSH (h/day)">ساعات شمس ذروة PSH (h/day)</span><input id="uPsh" type="text" value="5.5"></label>
+<label><span data-ar="نسبة أداء شمسي PR (0–1) — مبسّط موسوم" data-en="Solar performance ratio PR (0–1) — simplified, labelled">نسبة أداء شمسي PR (0–1) — مبسّط موسوم</span><input id="uPr" type="text" value="0.75"></label>
+</div>
+<div class="out" id="outPump"></div>
+<canvas class="chart" id="chPump" role="img" data-aria-ar="رسم تفكيك الرفع الديناميكي الكلي TDH" data-aria-en="Total dynamic head TDH decomposition chart" aria-label="رسم تفكيك الرفع الديناميكي الكلي TDH"></canvas>
+</section>
+
+<section class="card" id="drain">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8a7dff" stroke-width="2" aria-hidden="true"><path d="M3 6h18M6 6v6M12 6v9M18 6v6"/><path d="M3 20c3-2 6-2 9 0s6 2 9 0"/></svg> <span data-ar="7) الصرف والملوحة واستجابة الغلة" data-en="7) Drainage, salinity &amp; yield response">7) الصرف والملوحة واستجابة الغلة</span></h2>
+<p class="note" data-ar="حدود النموذج: Hooghoudt مبسّط موسوم بعمق مكافئ d_e مدخل منك (لا حساب طبقة غير منفذة/هندسة مصارف كاملة) وتربة متجانسة وتدفق مستقر؛ كسر الغسيل من موازنة أملاح مستقرة؛ Ky خطي FAO لمرحلة/موسم كامل بلا تفاعل مراحل؛ إنتاجية الماء من غلة محسوبة Ya (من Ym وKy) وETa موسمي مدخل؛ EC_drain يستخدم ECw من القسم 2 ويختفي إن كان غير صالح." data-en="Model limits: Hooghoudt is labelled simplified with equivalent depth d_e entered by you (no impermeable-layer/drain-geometry computation), homogeneous soil and steady flow; leaching fraction from steady salt balance; FAO Ky is linear for a stage/whole season with no stage interaction; water productivity from computed Ya (from Ym and Ky) and entered seasonal ETa; EC_drain uses ECw from section 2 and is omitted if that is invalid.">حدود النموذج: Hooghoudt مبسّط موسوم بعمق مكافئ d_e مدخل منك (لا حساب طبقة غير منفذة/هندسة مصارف كاملة) وتربة متجانسة وتدفق مستقر؛ كسر الغسيل من موازنة أملاح مستقرة؛ Ky خطي FAO لمرحلة/موسم كامل بلا تفاعل مراحل؛ إنتاجية الماء من غلة محسوبة Ya (من Ym وKy) وETa موسمي مدخل؛ EC_drain يستخدم ECw من القسم 2 ويختفي إن كان غير صالح.</p>
+<p class="eq">L² = (8·K·d_e·h + 4·K·h²)/q  (Hooghoudt simplified, labelled / مبسّط موسوم) · LF = D_drain/D_applied · EC_drain ≈ ECw/LF (ECw from section 2 / من القسم 2)
+1 − Ya/Ym = Ky·(1 − ETa/ETm)  (FAO) · WP[kg/m³] = Ya[kg/ha]/(10·ETa[mm])</p>
+<p class="note" data-ar="شرح: الرسم خط استجابة الغلة النسبية مقابل نقص ET ونقطة حالتك؛ تباعد المصارف حسّاس جداً لمعامل الصرف q." data-en="Explanation: the chart is the relative-yield response line versus ET deficit with your point; drain spacing is very sensitive to drainage coefficient q.">شرح: الرسم خط استجابة الغلة النسبية مقابل نقص ET ونقطة حالتك؛ تباعد المصارف حسّاس جداً لمعامل الصرف q.</p>
+<div class="grid">
+<label><span data-ar="نفاذية مشبعة K (m/day)" data-en="Saturated conductivity K (m/day)">نفاذية مشبعة K (m/day)</span><input id="gK" type="text" value="0.5"></label>
+<label><span data-ar="عمق مكافئ d_e (m) — مدخل" data-en="Equivalent depth d_e (m) — entered">عمق مكافئ d_e (m) — مدخل</span><input id="gDe" type="text" value="1.0"></label>
+<label><span data-ar="ارتفاع ماء فوق المصرف h (m)" data-en="Water height above drain h (m)">ارتفاع ماء فوق المصرف h (m)</span><input id="gH" type="text" value="0.6"></label>
+<label><span data-ar="معامل صرف q (mm/day)" data-en="Drainage coefficient q (mm/day)">معامل صرف q (mm/day)</span><input id="gQ" type="text" value="5"></label>
+<label><span data-ar="عمق ماء مضاف موسمي (mm)" data-en="Seasonal applied water (mm)">عمق ماء مضاف موسمي (mm)</span><input id="gApplied" type="text" value="800"></label>
+<label><span data-ar="عمق صرف موسمي (mm)" data-en="Seasonal drainage depth (mm)">عمق صرف موسمي (mm)</span><input id="gDrained" type="text" value="120"></label>
+<label><span data-ar="معامل استجابة غلة Ky" data-en="Yield response factor Ky">معامل استجابة غلة Ky</span><input id="gKy" type="text" value="1.05"></label>
+<label><span data-ar="ETa فعلي موسمي (mm)" data-en="Seasonal actual ETa (mm)">ETa فعلي موسمي (mm)</span><input id="gETa" type="text" value="560"></label>
+<label><span data-ar="ETm أقصى موسمي (mm)" data-en="Seasonal maximum ETm (mm)">ETm أقصى موسمي (mm)</span><input id="gETm" type="text" value="700"></label>
+<label><span data-ar="غلة قصوى Ym (kg/ha)" data-en="Maximum yield Ym (kg/ha)">غلة قصوى Ym (kg/ha)</span><input id="gYm" type="text" value="6000"></label>
+</div>
+<div class="out" id="outDrain"></div>
+<canvas class="chart" id="chDrain" role="img" data-aria-ar="رسم استجابة الغلة النسبية مقابل نقص التبخر-نتح" data-aria-en="Relative yield response versus ET deficit chart" aria-label="رسم استجابة الغلة النسبية مقابل نقص التبخر-نتح"></canvas>
+</section>
+
+<section class="card" id="csv">
+<h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 14h16M9 9v11M15 9v11"/></svg> <span data-ar="8) CSV طقس يومي صارم وسلسلة ET0" data-en="8) Strict daily-weather CSV &amp; ET0 series">8) CSV طقس يومي صارم وسلسلة ET0</span></h2>
+<p class="note" data-ar="ترويسة دقيقة فقط: date,Tmax,Tmin,RH,wind,Rs,rain (≥3 صفوف، تواريخ YYYY-MM-DD صالحة متزايدة بلا تكرار، Tmax≥Tmin، RH ‏0–100، wind/Rs/rain ‏≥0). لا اقتباس ولا أعمدة زائدة ولا فراغات داخلية ولا قيم غير منتهية. ET0 كل يوم بمعادلة FAO-56 نفسها وبإعدادات الموقع (z، φ، α) من القسم 1 ويوم سنة من التاريخ. العيّنة الافتراضية المرفقة اصطناعية موسومة (بياناتك الملصقة ليست كذلك)." data-en="Exact header only: date,Tmax,Tmin,RH,wind,Rs,rain (≥3 rows, valid increasing YYYY-MM-DD dates with no duplicates, Tmax≥Tmin, RH 0–100, wind/Rs/rain ≥0). No quotes, extra columns, inner spaces or non-finite values. Each day's ET0 uses the same FAO-56 equation with site settings (z, φ, α) from section 1 and day-of-year from the date. The bundled default sample is labelled synthetic (your pasted data is not).">ترويسة دقيقة فقط: date,Tmax,Tmin,RH,wind,Rs,rain (≥3 صفوف، تواريخ YYYY-MM-DD صالحة متزايدة بلا تكرار، Tmax≥Tmin، RH ‏0–100، wind/Rs/rain ‏≥0). لا اقتباس ولا أعمدة زائدة ولا فراغات داخلية ولا قيم غير منتهية. ET0 كل يوم بمعادلة FAO-56 نفسها وبإعدادات الموقع (z، φ، α) من القسم 1 ويوم سنة من التاريخ. العيّنة الافتراضية المرفقة اصطناعية موسومة (بياناتك الملصقة ليست كذلك).</p>
+<p class="eq">date,Tmax,Tmin,RH,wind,Rs,rain   (°C, °C, %, m/s at 2 m, MJ/m²/day, mm/day)</p>
+<label><span data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</span><textarea id="csvText" maxlength="200000" aria-label="بيانات CSV" data-aria-ar="بيانات CSV" data-aria-en="CSV data"></textarea></label>
+<div class="row">
+<button id="csvRun" type="button" data-ar="تحليل CSV" data-en="Analyse CSV">تحليل CSV</button>
+<button id="csvSample" type="button" data-ar="استعادة العيّنة الاصطناعية الموسومة" data-en="Restore labelled synthetic sample">استعادة العيّنة الاصطناعية الموسومة</button>
+<button id="csvClear" type="button" data-ar="مسح" data-en="Clear">مسح</button>
+<label style="flex:1;min-width:180px"><span data-ar="رفع ملف CSV (≤1MB)" data-en="Upload CSV file (≤1MB)">رفع ملف CSV (≤1MB)</span><input id="csvFile" type="file" accept=".csv,text/csv"></label>
+</div>
+<div class="out" id="outCsv"></div>
+<canvas class="chart" id="chCsv" role="img" data-aria-ar="رسم سلسلة ET0 اليومية من CSV" data-aria-en="Daily ET0 series chart from CSV" aria-label="رسم سلسلة ET0 اليومية من CSV"></canvas>
+<div class="tblwrap" id="csvTable" tabindex="0" role="region" aria-label="جدول نتائج CSV" data-aria-ar="جدول نتائج CSV" data-aria-en="CSV results table"></div>
+</section>
+
+<section class="card" id="refs">
+<h2 data-ar="المراجع وحدود النموذج العامة" data-en="References &amp; general model limits">المراجع وحدود النموذج العامة</h2>
+<ul class="note">
+<li>Allen, Pereira, Raes &amp; Smith (1998) — <em>FAO Irrigation and Drainage Paper 56: Crop Evapotranspiration</em>: <span data-ar="Penman–Monteith، Kc بمراحل، موازنة تربة وKs، Ky." data-en="Penman–Monteith, staged Kc, soil-water balance and Ks, Ky.">Penman–Monteith، Kc بمراحل، موازنة تربة وKs، Ky.</span></li>
+<li>Ayers &amp; Westcot (1985) — <em>FAO Irrigation and Drainage Paper 29: Water Quality for Agriculture</em>: <span data-ar="متطلب غسيل LR وموازنة أملاح." data-en="leaching requirement LR and salt balance.">متطلب غسيل LR وموازنة أملاح.</span></li>
+<li>Doorenbos &amp; Kassam (1979) — <em>FAO Irrigation and Drainage Paper 33: Yield Response to Water</em>: <span data-ar="معامل Ky واستجابة الغلة." data-en="Ky factor and yield response.">معامل Ky واستجابة الغلة.</span></li>
+<li>Keller &amp; Bliesner — <em>Sprinkle and Trickle Irrigation</em>: <span data-ar="منقّطات، Christiansen F/CU، انتظام EU، رش ومحور." data-en="emitters, Christiansen F/CU, EU uniformity, sprinkler and pivot.">منقّطات، Christiansen F/CU، انتظام EU، رش ومحور.</span></li>
+<li>Hooghoudt (1940); Ritzema (ed.) — <em>Drainage Principles and Applications</em> (ILRI): <span data-ar="تباعد مصارف (مبسّط موسوم هنا بعمق مكافئ مدخل)." data-en="drain spacing (labelled simplified here with entered equivalent depth).">تباعد مصارف (مبسّط موسوم هنا بعمق مكافئ مدخل).</span></li>
+<li>Hazen &amp; Williams — <span data-ar="فقد احتكاك أنابيب تجريبي بوحدات SI." data-en="empirical pipe friction in SI units.">فقد احتكاك أنابيب تجريبي بوحدات SI.</span></li>
+</ul>
+<p class="note"><span data-ar="وثائق المختبر:" data-en="Lab documentation:">وثائق المختبر:</span>
+<a href="https://github.com/Murtaza-omr/lab-agricultural-irrigation/blob/main/docs/MODEL_NOTES.md" data-ar="ملاحظات النماذج (MODEL_NOTES.md)" data-en="Model notes (MODEL_NOTES.md)">ملاحظات النماذج (MODEL_NOTES.md)</a> ·
+<a href="https://github.com/Murtaza-omr/lab-agricultural-irrigation/blob/main/docs/REFERENCES.md" data-ar="المراجع (REFERENCES.md)" data-en="References (REFERENCES.md)">المراجع (REFERENCES.md)</a></p>
+<p class="note" data-ar="كل قسم يوثّق حدوده داخله. لا بيانات وهمية: المدخلات منك (القيم عند الفتح أمثلة تعليمية موسومة)، والعيّنة الوحيدة اصطناعية موسومة في قسم CSV، ولا قياسات حقيقية مدّعاة لأي نموذج مبسّط/تجريبي. تعليمي فقط: ليس تصميم ري/صرف/مضخة نهائياً ولا جدولة ميدانية ولا مطابقة كود." data-en="Every section documents its own limits. No fake data: inputs are yours (values on open are labelled educational examples), the only sample is the labelled synthetic one in the CSV section, and no real measurements are claimed for any simplified/empirical model. Educational only: not final irrigation/drainage/pump design, not field scheduling, and not code compliance.">كل قسم يوثّق حدوده داخله. لا بيانات وهمية: المدخلات منك (القيم عند الفتح أمثلة تعليمية موسومة)، والعيّنة الوحيدة اصطناعية موسومة في قسم CSV، ولا قياسات حقيقية مدّعاة لأي نموذج مبسّط/تجريبي. تعليمي فقط: ليس تصميم ري/صرف/مضخة نهائياً ولا جدولة ميدانية ولا مطابقة كود.</p>
+</section>
+</main>
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</p>
+<p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p><a href="https://murtaza-omr.github.io/lab-agricultural-irrigation/" data-ar="معاينة المختبر الحية" data-en="Live lab preview">معاينة المختبر الحية</a> · <a href="https://github.com/Murtaza-omr/lab-agricultural-irrigation" data-ar="مستودع GitHub" data-en="GitHub repository">مستودع GitHub</a></p>
+<p>Instagram: <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+</footer>
+</div>
+
+<button id="sabBtn" type="button" aria-expanded="false" aria-controls="sabPanel" data-aria-ar="فتح مساعد صابونة AI" data-aria-en="Open Sabouna AI assistant" data-aria-close-ar="إغلاق مساعد صابونة AI" data-aria-close-en="Close Sabouna AI assistant" aria-label="فتح مساعد صابونة AI">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-modal="true" data-aria-ar="مساعد صابونة AI" data-aria-en="Sabouna AI assistant" aria-label="مساعد صابونة AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" data-aria-ar="إغلاق" data-aria-en="Close" aria-label="إغلاق">✕</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sabSug"></div>
+<div id="sabForm">
+<input id="sabInput" type="text" maxlength="2000" data-aria-ar="سؤالك لصابونة AI" data-aria-en="Your question for Sabouna AI" aria-label="سؤالك لصابونة AI" data-ph-ar="اسأل صابونة عن المختبر أو أي سؤال عام…" data-ph-en="Ask Sabouna about the lab or any general question…" placeholder="اسأل صابونة عن المختبر أو أي سؤال عام…">
+<button id="sabSend" type="button" data-ar="إرسال" data-en="Send">إرسال</button>
+</div>
+</div>
+<script>
+"use strict";
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);};}
+var lang="ar";
+function $(id){return document.getElementById(id);}
+function L(ar,en){return lang==="ar"?ar:en;}
+function fmt(v,d){if(v===null||v===undefined||!isFinite(v))return "—";
+  if(d===undefined)d=3;
+  var s=Number(v).toFixed(d);
+  if(s.indexOf(".")>=0)s=s.replace(/0+$/,"").replace(/\.$/,"");
+  if(s==="-0")s="0";return s;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var state={},eventLogArr=[],csvSource="none",csvNotice=null;
+function logEvent(ar,en){eventLogArr.push({ar:ar,en:en,t:new Date()});
+  if(eventLogArr.length>40)eventLogArr.shift();renderLog();}
+function renderLog(){var el=$("eventLog");if(!el)return;
+  el.textContent=eventLogArr.map(function(e){
+    return e.t.toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB")+" — "+(lang==="ar"?e.ar:e.en);}).join("\n");
+  el.scrollTop=el.scrollHeight;}
+/* RULES: id -> [min,maxExclusiveOrNull,arName,enName,mode] mode: x= >min, X= >=min, opt=optional-empty */
+var RULES={
+ wTmax:[-60,65,"Tmax","Tmax","X"],wTmin:[-70,60,"Tmin","Tmin","X"],wRH:[0,100,"RHmean","RHmean","X"],
+ wU2:[0,50,"u2","u2","X"],wRs:[0,60,"Rs","Rs","opt"],wSun:[0,24,"ساعات السطوع n","sunshine hours n","X"],
+ wZ:[-500,6000,"الارتفاع z","elevation z","X"],wLat:[-66.5,66.5,"خط العرض φ","latitude φ","X"],
+ wJ:[1,366,"يوم السنة J","day of year J","X"],wAlb:[0,1,"الألبيدو α","albedo α","X"],
+ cKcIni:[0,3,"Kc ابتدائية","Kc initial","x"],cKcMid:[0,3,"Kc وسطى","Kc mid","x"],cKcEnd:[0,3,"Kc نهاية","Kc end","x"],
+ cProg:[0,1,"كسر تقدم المرحلة","stage progress fraction","X"],cPeff:[0,200,"المطر الفعّال","effective rain","X"],
+ cEa:[0,100,"كفاءة التطبيق","application efficiency","x"],cECw:[0,30,"ECw","ECw","X"],cECe:[0,30,"ECe","ECe","x"],
+ cArea:[0,1e6,"مساحة الحقل","field area","x"],
+ sFC:[0,0.8,"θFC","θFC","x"],sWP:[0,0.8,"θWP","θWP","X"],sZr:[0,5,"عمق الجذور Zr","root depth Zr","x"],
+ sP:[0,0.95,"كسر الاستنزاف p","depletion fraction p","x"],sDr0:[0,2000,"الاستنزاف الابتدائي","initial depletion","X"],
+ sDays:[1,120,"أيام المحاكاة","simulation days","X"],
+ dQ0:[0,100,"q0","q0","x"],dH0:[0,200,"h0","h0","x"],dH:[0,200,"ضغط التشغيل h","operating head h","X"],
+ dX:[0,1,"أس المنقّط x","emitter exponent x","X"],dSe:[0,10,"تباعد المنقّطات","emitter spacing","x"],
+ dSl:[0,20,"تباعد الخطوط الجانبية","lateral spacing","x"],dL:[0,2000,"طول الخط الجانبي","lateral length","x"],
+ dD:[0,500,"قطر الخط الجانبي","lateral diameter","x"],dC:[50,200,"معامل C للتنقيط","drip C factor","X"],
+ dDepth:[0,500,"العمق الصافي المطلوب","required net depth","X"],
+ pD:[0,50,"قطر الفوهة","nozzle diameter","x"],pCd:[0,1,"Cd","Cd","x"],pH:[0,300,"ضغط الفوهة","nozzle head","X"],
+ pSl:[0,200,"تباعد على الخط","spacing along line","x"],pSm:[0,200,"تباعد بين الخطوط","spacing between lines","x"],
+ pIntake:[0,500,"معدل الارتشاح","intake rate","x"],pEa:[0,100,"كفاءة إضافة الرش","sprinkler application efficiency","x"],
+ pWind:[0,50,"رياح الرش","sprinkler wind","X"],pKdrift:[0,20,"معامل الانجراف التجريبي","empirical drift coefficient","X"],
+ pDepth:[0,200,"عمق ريّة المحور","pivot depth","X"],
+ uQ:[0,10000,"التصريف Q","flow Q","x"],uL:[0,100000,"طول الأنبوب","pipe length","x"],uD:[0,3000,"قطر الأنبوب","pipe diameter","x"],
+ uC:[50,200,"معامل C للأنبوب","pipe C factor","X"],uHs:[-100,1000,"الرفع الساكن","static lift","X"],
+ uHp:[0,500,"ضغط التشغيل المطلوب","required operating pressure","X"],uHm:[0,200,"بدل الفقد الموضعي","minor-loss allowance","X"],
+ uEta:[0,100,"الكفاءة الكلية","overall efficiency","x"],uHours:[0,24,"ساعات التشغيل","operating hours","X"],
+ uPrice:[0,10,"سعر الطاقة","energy price","X"],uPsh:[0,12,"ساعات شمس الذروة","peak sun hours","x"],
+ uPr:[0,1,"نسبة الأداء الشمسي","solar performance ratio","x"],
+ gK:[0,50,"النفاذية K","conductivity K","x"],gDe:[0,20,"العمق المكافئ d_e","equivalent depth d_e","X"],
+ gH:[0,10,"ارتفاع الماء h","water height h","x"],gQ:[0,200,"معامل الصرف q","drainage coefficient q","x"],
+ gApplied:[0,10000,"الماء المضاف الموسمي","seasonal applied water","x"],gDrained:[0,10000,"الصرف الموسمي","seasonal drainage","X"],
+ gKy:[0,3,"Ky","Ky","X"],gETa:[0,5000,"ETa","ETa","X"],gETm:[0,5000,"ETm","ETm","x"],gYm:[0,100000,"Ym","Ym","x"]};
+function num(id){var el=$(id),r=RULES[id],raw=String(el.value).trim();
+  var res=numInner(id,el,r,raw);el.setAttribute("aria-invalid",res.ok?"false":"true");return res;}
+function numInner(id,el,r,raw){
+  if(r[4]==="opt"&&raw==="")return{ok:true,val:null};
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw))return{ok:false,id:id};
+  var v=Number(raw);
+  if(!isFinite(v))return{ok:false,id:id};
+  var loOk=(r[4]==="x"||r[4]==="opt")?v>r[0]:v>=r[0];
+  if(r[4]==="opt")loOk=v>=r[0];
+  if(!loOk||v>r[1])return{ok:false,id:id};
+  return{ok:true,val:v};}
+function collect(ids){var vals={},bad=[];
+  ids.forEach(function(id){var r=num(id);if(r.ok)vals[id]=r.val;else bad.push(id);});
+  return{vals:vals,bad:bad};}
+function errLines(bad,extra){var out=bad.map(function(id){var r=RULES[id];
+    return{bad:L("✖ قيمة غير صالحة: "+r[2]+" (النطاق "+r[0]+"–"+r[1]+")",
+                 "✖ Invalid value: "+r[3]+" (range "+r[0]+"–"+r[1]+")")};});
+  (extra||[]).forEach(function(e){out.push({bad:e});});return out;}
+function lines(id,arr){var el=$(id);el.innerHTML="";
+  arr.forEach(function(item){var d=document.createElement("div");
+    if(typeof item==="string")d.textContent=item;
+    else if(item.bad){d.className="err";d.textContent=item.bad;}
+    else d.textContent=item.t;
+    el.appendChild(d);});}
+
+function finiteState(obj){for(var k in obj){var v=obj[k];
+  if(typeof v==="number"&&!isFinite(v))return false;}return true;}
+function nonFiniteLines(){return errLines([],[L("✖ نتائج غير منتهية — مدخلات متطرفة خارج مجال النموذج","✖ Non-finite results — extreme inputs outside the model range")]);}
+/* ---------- FAO-56 core ---------- */
+function esat(T){return 0.6108*Math.exp(17.27*T/(T+237.3));}
+function faoET0(o){ /* o:{tmax,tmin,rh,u2,rs(null=estimate),sun,z,lat,J,alb} */
+  var Tm=(o.tmax+o.tmin)/2;
+  var P=101.3*Math.pow((293-0.0065*o.z)/293,5.26);
+  var gamma=0.000665*P;
+  var es=(esat(o.tmax)+esat(o.tmin))/2;
+  var ea=o.rh/100*es;
+  var Delta=4098*esat(Tm)/Math.pow(Tm+237.3,2);
+  var phi=o.lat*Math.PI/180;
+  var dr=1+0.033*Math.cos(2*Math.PI/365*o.J);
+  var dec=0.409*Math.sin(2*Math.PI/365*o.J-1.39);
+  var arg=-Math.tan(phi)*Math.tan(dec);
+  arg=Math.max(-1,Math.min(1,arg));
+  var ws=Math.acos(arg);
+  var Ra=(24*60/Math.PI)*0.0820*dr*(ws*Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.sin(ws));
+  var N=24/Math.PI*ws;
+  var Rso=(0.75+2e-5*o.z)*Ra;
+  var rsEst=false,Rs=o.rs;
+  if(Rs===null||Rs===undefined){rsEst=true;
+    var frac=N>0?Math.min(o.sun/N,1):0;
+    Rs=(0.25+0.50*frac)*Ra;}
+  var Rns=(1-o.alb)*Rs;
+  var ratio=Rso>0?Math.min(Rs/Rso,1):0;
+  var Rnl=4.903e-9*((Math.pow(o.tmax+273.16,4)+Math.pow(o.tmin+273.16,4))/2)*
+          (0.34-0.14*Math.sqrt(Math.max(ea,0)))*(1.35*ratio-0.35);
+  var Rn=Rns-Rnl,G=0;
+  var radTerm=0.408*Delta*(Rn-G);
+  var aeroTerm=gamma*900/(Tm+273)*o.u2*(es-ea);
+  var ET0=(radTerm+aeroTerm)/(Delta+gamma*(1+0.34*o.u2));
+  return{Tmean:Tm,P:P,gamma:gamma,es:es,ea:ea,vpd:es-ea,Delta:Delta,dr:dr,dec:dec,ws:ws,N:N,
+         Ra:Ra,Rso:Rso,Rs:Rs,rsEstimated:rsEst,Rns:Rns,Rnl:Rnl,Rn:Rn,
+         radTerm:radTerm,aeroTerm:aeroTerm,ET0:ET0};}
+function hwFriction(Lm,Qm3s,C,dm){return 10.67*Lm*Math.pow(Qm3s,1.852)/(Math.pow(C,1.852)*Math.pow(dm,4.87));}
+function parseMeas(id){var raw=String($(id).value).trim();
+  var _r=parseMeasInner(id,raw);$(id).setAttribute("aria-invalid",_r.ok?"false":"true");return _r;}
+function parseMeasInner(id,raw){
+  if(raw==="")return{ok:false,msg:L("قائمة قياسات فارغة","empty measurement list")};
+  var parts=raw.split(",");
+  if(parts.length<4)return{ok:false,msg:L("يلزم 4 قياسات على الأقل","at least 4 measurements required")};
+  if(parts.length>200)return{ok:false,msg:L("200 قياس كحد أقصى","maximum 200 measurements")};
+  var vals=[];
+  for(var i=0;i<parts.length;i++){var s=parts[i].trim();
+    if(!/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s))return{ok:false,msg:L("قياس غير صالح: «"+s+"»","invalid measurement: “"+s+"”")};
+    var v=Number(s);if(!isFinite(v)||v<0||v>1e6)return{ok:false,msg:L("قياس خارج النطاق: «"+s+"»","measurement out of range: “"+s+"”")};
+    vals.push(v);}
+  return{ok:true,vals:vals};}
+function uniformity(vals){var n=vals.length;
+  var mean=vals.reduce(function(a,b){return a+b;},0)/n;
+  var mad=vals.reduce(function(a,b){return a+Math.abs(b-mean);},0);
+  var sorted=vals.slice().sort(function(a,b){return a-b;});
+  var k=Math.max(1,Math.floor(n/4));
+  var lowQ=sorted.slice(0,k).reduce(function(a,b){return a+b;},0)/k;
+  var sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/n);
+  return{n:n,mean:mean,cu:mean>0?100*(1-mad/(n*mean)):null,
+         eu:mean>0?100*lowQ/mean:null,lowQ:lowQ,sd:sd,cv:mean>0?100*sd/mean:null,
+         min:sorted[0],max:sorted[n-1]};}
+
+/* ---------- Section calculations ---------- */
+function calcEt0(){var c=collect(["wTmax","wTmin","wRH","wU2","wRs","wSun","wZ","wLat","wJ","wAlb"]);
+  var extra=[];
+  if(!c.bad.length&&c.vals.wTmax<c.vals.wTmin)
+    extra.push(L("✖ Tmax يجب أن تكون ≥ Tmin","✖ Tmax must be ≥ Tmin"));
+  if(!c.bad.length&&!Number.isInteger(c.vals.wJ))
+    extra.push(L("✖ يوم السنة J يجب أن يكون عدداً صحيحاً","✖ Day of year J must be an integer"));
+  if(c.bad.length||extra.length){state.et0=null;
+    lines("outEt0",errLines(c.bad,extra));drawBars("chEt0",[]);return;}
+  var v=c.vals;
+  var r=faoET0({tmax:v.wTmax,tmin:v.wTmin,rh:v.wRH,u2:v.wU2,rs:v.wRs,sun:v.wSun,z:v.wZ,lat:v.wLat,J:v.wJ,alb:v.wAlb});
+  r.inputs=v;state.et0=r;
+  lines("outEt0",[
+   L("ET0 = ","ET0 = ")+fmt(r.ET0,3)+" mm/day"+(r.rsEstimated?L("  (Rs مقدّر من السطوع — موسوم)","  (Rs estimated from sunshine — labelled)"):""),
+   "Ra = "+fmt(r.Ra,2)+" · Rso = "+fmt(r.Rso,2)+" · Rs = "+fmt(r.Rs,2)+" MJ/m²/day · N = "+fmt(r.N,2)+" h",
+   "Rns = "+fmt(r.Rns,2)+" · Rnl = "+fmt(r.Rnl,2)+" · Rn = "+fmt(r.Rn,2)+" MJ/m²/day",
+   "es = "+fmt(r.es,3)+" kPa · ea = "+fmt(r.ea,3)+" kPa ("+L("تقريب RHmean","RHmean approx.")+") · VPD = "+fmt(r.vpd,3)+" kPa",
+   "Δ = "+fmt(r.Delta,4)+" kPa/°C · γ = "+fmt(r.gamma,4)+" kPa/°C · P = "+fmt(r.P,2)+" kPa",
+   L("حد الإشعاع = ","Radiation term = ")+fmt(r.radTerm,3)+" · "+L("حد الديناميكا الهوائية = ","Aerodynamic term = ")+fmt(r.aeroTerm,3)]
+   .concat(r.Rs>r.Rso?[{bad:L("⚠ Rs أكبر من Rso (سماء صافية) — بيانات إشعاع مشكوك فيها","⚠ Rs exceeds Rso (clear sky) — suspect radiation data")}]:[]));
+  drawBars("chEt0",[{lab:"Ra",val:r.Ra,c:"#ffd166"},{lab:"Rso",val:r.Rso,c:"#8a7dff"},
+    {lab:"Rs",val:r.Rs,c:"#ff5ea8"},{lab:"Rns",val:r.Rns,c:"#34ffb2"},
+    {lab:"Rnl",val:r.Rnl,c:"#38e1ff"},{lab:"Rn",val:r.Rn,c:"#eaf6ff"}],
+    "MJ/m²/day");}
+
+function kcAt(stage,prog,ini,mid,end){
+  if(stage==="ini")return ini;
+  if(stage==="dev")return ini+(mid-ini)*prog;
+  if(stage==="mid")return mid;
+  return mid+(end-mid)*prog;}
+function calcCrop(){var c=collect(["cKcIni","cKcMid","cKcEnd","cProg","cPeff","cEa","cECw","cECe","cArea"]);
+  var extra=[];
+  if(!state.et0)extra.push(L("✖ ET0 غير صالح — صحّح القسم 1 أولاً","✖ ET0 invalid — fix section 1 first"));
+  if(!c.bad.length&&c.vals.cECw>=2.5*c.vals.cECe)
+    extra.push(L("✖ LR ≥ 100% (ECw ≥ 2.5·ECe): الغسيل وحده يستهلك كل الماء — مستحيل لهذه العتبة","✖ LR ≥ 100% (ECw ≥ 2.5·ECe): leaching alone would consume all water — impossible for this threshold"));
+  if(!c.bad.length&&5*c.vals.cECe-c.vals.cECw<=0)
+    extra.push(L("✖ 5·ECe−ECw يجب أن يكون موجباً (ماء أملح من أن يُغسل لهذه العتبة)","✖ 5·ECe−ECw must be positive (water too saline to leach to this threshold)"));
+  if(c.bad.length||extra.length){state.crop=null;
+    lines("outCrop",errLines(c.bad,extra));drawKc(null);return;}
+  var v=c.vals,stage=$("cStage").value;
+  var Kc=kcAt(stage,v.cProg,v.cKcIni,v.cKcMid,v.cKcEnd);
+  var ETc=Kc*state.et0.ET0;
+  var NIR=Math.max(ETc-v.cPeff,0);
+  var LR=v.cECw/(5*v.cECe-v.cECw);
+  var GIR=NIR/((1-LR)*(v.cEa/100));
+  var volHa=10*GIR, volField=volHa*v.cArea;
+  var _o={Kc:Kc,stage:stage,ETc:ETc,NIR:NIR,LR:LR,GIR:GIR,volHa:volHa,volField:volField,inputs:v};
+  if(!finiteState(_o)){state.crop=null;lines("outCrop",nonFiniteLines());drawKc(null);return;}state.crop=_o;
+  lines("outCrop",[
+   "Kc = "+fmt(Kc,3)+" · ETc = "+fmt(ETc,3)+" mm/day · NIR = "+fmt(NIR,3)+" mm/day",
+   "LR = "+fmt(LR*100,2)+" % · GIR = "+fmt(GIR,3)+" mm/day",
+   L("حجم إجمالي = ","Gross volume = ")+fmt(volHa,1)+" m³/ha/day · "+L("للحقل = ","field = ")+fmt(volField,0)+" m³/day"]);
+  drawKc(state.crop);}
+
+function calcSoil(){var c=collect(["sFC","sWP","sZr","sP","sDr0","sDays"]);
+  var extra=[];
+  if(!state.crop)extra.push(L("✖ احتياج المحصول غير صالح — صحّح القسمين 1–2 أولاً","✖ Crop requirement invalid — fix sections 1–2 first"));
+  if(!c.bad.length&&c.vals.sFC<=c.vals.sWP)
+    extra.push(L("✖ θFC يجب أن تكون أكبر من θWP","✖ θFC must exceed θWP"));
+  if(!c.bad.length&&!Number.isInteger(c.vals.sDays))
+    extra.push(L("✖ أيام المحاكاة عدد صحيح","✖ Simulation days must be an integer"));
+  if(c.bad.length||extra.length){state.soil=null;
+    lines("outSoil",errLines(c.bad,extra));drawSoil(null);return;}
+  var v=c.vals;
+  var TAW=1000*(v.sFC-v.sWP)*v.sZr, RAW=v.sP*TAW;
+  if(v.sDr0>TAW){state.soil=null;
+    lines("outSoil",errLines([],[L("✖ الاستنزاف الابتدائي أكبر من TAW = "+fmt(TAW,1)+" mm","✖ Initial depletion exceeds TAW = "+fmt(TAW,1)+" mm")]));
+    drawSoil(null);return;}
+  var ETc=state.crop.ETc,Peff=state.crop.inputs.cPeff,NIR=state.crop.NIR;
+  var interval=NIR>0?RAW/NIR:null;
+  var depthNet=RAW;
+  var Dr=v.sDr0,series=[],irrDays=[],totIrr=0,totDP=0,minKs=1,totETa=0;
+  for(var d=1;d<=v.sDays;d++){
+    var Ks=Dr<=RAW?1:Math.max(0,(TAW-Dr)/((1-v.sP)*TAW));
+    minKs=Math.min(minKs,Ks);
+    var ETa=Ks*ETc;totETa+=ETa;
+    Dr=Dr-Peff+ETa;
+    if(Dr>TAW){totDP+=Dr-TAW;Dr=TAW;}
+    var irr=0;
+    if(Dr>=RAW){irr=Dr;totIrr+=irr;irrDays.push(d);Dr=0;}
+    var dp=0;
+    if(Dr<0){dp=-Dr;totDP+=dp;Dr=0;}
+    series.push({day:d,Dr:Dr,Ks:Ks,irr:irr,dp:dp});}
+  var KsNow=v.sDr0<=RAW?1:Math.max(0,(TAW-v.sDr0)/((1-v.sP)*TAW));
+  var _o={TAW:TAW,RAW:RAW,interval:interval,depthNet:depthNet,KsNow:KsNow,
+    series:series,irrDays:irrDays,totIrr:totIrr,totDP:totDP,minKs:minKs,totETa:totETa,inputs:v};
+  if(!finiteState(_o)){state.soil=null;lines("outSoil",nonFiniteLines());drawSoil(null);return;}state.soil=_o;
+  lines("outSoil",[
+   "TAW = "+fmt(TAW,1)+" mm · RAW = "+fmt(RAW,1)+" mm · Ks(Dr0) = "+fmt(KsNow,3),
+   L("عمق صافٍ للريّة عند RAW = ","Net depth per irrigation at RAW = ")+fmt(depthNet,1)+" mm · "+
+     L("فاصل تقريبي = ","approx. interval = ")+(interval===null?L("لا ري دوري (NIR=0؛ قد تُعوَّض عجزية ابتدائية)","no periodic irrigation (NIR=0; initial deficit may be repaid)"):fmt(interval,2)+" "+L("يوم","day")),
+   L("محاكاة ","Simulation ")+v.sDays+L(" يوماً (ETc/مطر ثابتان — سيناريو موسوم): ريّات في الأيام "," days (constant ETc/rain — labelled scenario): irrigations on days ")+
+     (irrDays.length?irrDays.join(", "):L("لا شيء","none"))+
+     " · ΣI = "+fmt(totIrr,1)+" mm · ΣDP = "+fmt(totDP,1)+" mm · min Ks = "+fmt(minKs,3)]);
+  drawSoil(state.soil);}
+
+function calcDrip(){var c=collect(["dQ0","dH0","dH","dX","dSe","dSl","dL","dD","dC","dDepth"]);
+  var meas=parseMeas("dMeas"),extra=[];
+  if(!meas.ok)extra.push(L("✖ قياسات المنقّطات: ","✖ Emitter measurements: ")+meas.msg);
+  if(c.bad.length||extra.length){state.drip=null;
+    lines("outDrip",errLines(c.bad,extra));drawMeas("chDrip",null,"L/h");return;}
+  var v=c.vals;
+  var q=v.dH===0?0:v.dQ0*Math.pow(v.dH/v.dH0,v.dX);
+  var nEmit=Math.max(1,Math.floor(v.dL/v.dSe));
+  var Qlat=nEmit*q; /* L/h at inlet, nominal */
+  var hfFull=hwFriction(v.dL,Qlat/3.6e6,v.dC,v.dD/1000);
+  var m=1.852,N=nEmit;
+  var F=1/(m+1)+1/(2*N)+Math.sqrt(m-1)/(6*N*N);
+  var hfLat=F*hfFull;
+  var rate=q/(v.dSe*v.dSl);
+  var runtime=rate>0?v.dDepth/rate:null;
+  var uni=uniformity(meas.vals);
+  var _o={q:q,nEmit:nEmit,Qlat:Qlat,hfFull:hfFull,F:F,hfLat:hfLat,rate:rate,runtime:runtime,uni:uni,meas:meas.vals,inputs:v};
+  if(!finiteState(_o)){state.drip=null;lines("outDrip",nonFiniteLines());drawMeas("chDrip",null,"L/h");return;}state.drip=_o;
+  lines("outDrip",[
+   "q = "+fmt(q,3)+" L/h · N = "+fmt(nEmit,0)+" · Q_inlet = "+fmt(Qlat,0)+" L/h",
+   "hf(full Q) = "+fmt(hfFull,3)+" m · F = "+fmt(F,4)+" · hf,lateral = "+fmt(hfLat,3)+" m",
+   L("معدل إضافة = ","Application rate = ")+fmt(rate,2)+" mm/h · "+L("زمن تشغيل لعمق ","runtime for ")+fmt(v.dDepth,0)+" mm = "+fmt(runtime,2)+" h",
+   "CU = "+fmt(uni.cu,2)+" % · EU = "+fmt(uni.eu,2)+" % · q̄ = "+fmt(uni.mean,3)+" L/h · "+L("ربع أدنى = ","low-quarter = ")+fmt(uni.lowQ,3)+" L/h · CV = "+fmt(uni.cv,2)+" %"]);
+  drawMeas("chDrip",state.drip,"L/h");}
+
+function calcSpr(){var c=collect(["pD","pCd","pH","pSl","pSm","pIntake","pEa","pWind","pKdrift","pDepth"]);
+  var meas=parseMeas("pMeas"),extra=[];
+  if(!meas.ok)extra.push(L("✖ قياسات علب التجميع: ","✖ Catch-can measurements: ")+meas.msg);
+  if(c.bad.length||extra.length){state.spr=null;
+    lines("outSpr",errLines(c.bad,extra));drawMeas("chSpr",null,"mm");return;}
+  var v=c.vals;
+  var q=v.pCd*(Math.PI*Math.pow(v.pD/1000,2)/4)*Math.sqrt(2*9.81*v.pH); /* m3/s */
+  var qH=q*3600;
+  var rate=1000*qH/(v.pSl*v.pSm);
+  var uni=uniformity(meas.vals);
+  var driftRaw=v.pKdrift*v.pWind;var drift=Math.min(100,driftRaw);
+  var effRate=rate*(v.pEa/100)*(1-drift/100);
+  var pivotTime=effRate>0?v.pDepth/effRate:null;
+  var runoff=rate>v.pIntake;
+  var _o={qH:qH,rate:rate,uni:uni,drift:drift,effRate:effRate,pivotTime:pivotTime,runoff:runoff,meas:meas.vals,inputs:v};
+  if(!finiteState(_o)){state.spr=null;lines("outSpr",nonFiniteLines());drawMeas("chSpr",null,"mm");return;}state.spr=_o;
+  var out=[
+   "q = "+fmt(qH,3)+" m³/h · "+L("معدل ترسيب = ","application rate = ")+fmt(rate,2)+" mm/h",
+   "CU = "+fmt(uni.cu,2)+" % · x̄ = "+fmt(uni.mean,2)+" mm · CV = "+fmt(uni.cv,2)+" %",
+   L("انجراف تجريبي موسوم ≈ ","Labelled empirical drift ≈ ")+fmt(drift,1)+" % · "+
+     L("معدل فعّال = ","effective rate = ")+fmt(effRate,2)+" mm/h · "+
+     L("زمن دورة محور لعمق ","pivot revolution for ")+fmt(v.pDepth,0)+" mm = "+fmt(pivotTime,2)+" h"];
+  if(driftRaw>100)out.push({bad:L("⚠ الانجراف التجريبي الخام "+fmt(driftRaw,0)+"% قُصّ عند 100% — خارج مجال النموذج","⚠ Raw empirical drift "+fmt(driftRaw,0)+"% capped at 100% — outside model range")});
+  if(runoff)out.push({bad:L("⚠ معدل الترسيب أكبر من ارتشاح التربة — خطر جريان سطحي","⚠ Application rate exceeds soil intake — runoff risk")});
+  lines("outSpr",out);
+  drawMeas("chSpr",state.spr,"mm");}
+
+function calcPump(){var c=collect(["uQ","uL","uD","uC","uHs","uHp","uHm","uEta","uHours","uPrice","uPsh","uPr"]);
+  if(c.bad.length){state.pump=null;
+    lines("outPump",errLines(c.bad,[]));drawBars("chPump",[]);return;}
+  var v=c.vals,Q=v.uQ/1000;
+  var hf=hwFriction(v.uL,Q,v.uC,v.uD/1000);
+  var vel=Q/(Math.PI*Math.pow(v.uD/1000,2)/4);
+  var TDH=v.uHs+hf+v.uHm+v.uHp;
+  var extra=[];
+  if(TDH<=0)extra.push(L("✖ TDH = "+fmt(TDH,2)+" m يجب أن يكون موجباً","✖ TDH = "+fmt(TDH,2)+" m must be positive"));
+  if(extra.length){state.pump=null;lines("outPump",errLines([],extra));drawBars("chPump",[]);return;}
+  var P=9.81*Q*TDH/(v.uEta/100);
+  var Eday=P*v.uHours, costDay=Eday*v.uPrice;
+  var PV=Eday/(v.uPsh*v.uPr);
+  var specE=TDH>0?(9.81*TDH/(v.uEta/100))/3600:null; /* kWh per m3 */
+  var _o={hf:hf,vel:vel,TDH:TDH,P:P,Eday:Eday,costDay:costDay,PV:PV,specE:specE,inputs:v};
+  if(!finiteState(_o)){state.pump=null;lines("outPump",nonFiniteLines());drawBars("chPump",[]);return;}state.pump=_o;
+  lines("outPump",[
+   "hf = "+fmt(hf,3)+" m · v = "+fmt(vel,2)+" m/s · TDH = "+fmt(TDH,2)+" m",
+   "P = "+fmt(P,2)+" kW · E = "+fmt(Eday,1)+" kWh/day · "+L("كلفة = ","cost = ")+fmt(costDay,2)+" $/day · "+fmt(specE,3)+" kWh/m³",
+   L("تحجيم شمسي مبسّط موسوم ≈ ","Labelled simplified solar sizing ≈ ")+fmt(PV,2)+" kWp"]);
+  drawBars("chPump",[
+    {lab:L("ساكن","static"),val:v.uHs,c:"#38e1ff"},{lab:"hf",val:hf,c:"#ff5ea8"},
+    {lab:L("موضعي","minor"),val:v.uHm,c:"#8a7dff"},{lab:L("ضغط","pressure"),val:v.uHp,c:"#34ffb2"},
+    {lab:"TDH",val:TDH,c:"#eaf6ff"}],"m");}
+
+function calcDrain(){var c=collect(["gK","gDe","gH","gQ","gApplied","gDrained","gKy","gETa","gETm","gYm"]);
+  var extra=[];
+  if(!c.bad.length&&c.vals.gETa>c.vals.gETm)
+    extra.push(L("✖ ETa يجب أن تكون ≤ ETm","✖ ETa must be ≤ ETm"));
+  if(!c.bad.length&&c.vals.gDrained>c.vals.gApplied)
+    extra.push(L("✖ الصرف الموسمي أكبر من الماء المضاف","✖ Seasonal drainage exceeds applied water"));
+  if(c.bad.length||extra.length){state.drain=null;
+    lines("outDrain",errLines(c.bad,extra));drawYield(null);return;}
+  var v=c.vals;
+  var q=v.gQ/1000; /* m/day */
+  var spacing=Math.sqrt((8*v.gK*v.gDe*v.gH+4*v.gK*v.gH*v.gH)/q);
+  var LF=v.gDrained/v.gApplied;
+  var ecDrain=(state.crop&&LF>0)?state.crop.inputs.cECw/LF:null;
+  var deficit=1-v.gETa/v.gETm;
+  var relLoss=v.gKy*deficit;
+  var relYield=Math.max(0,1-relLoss);
+  var Ya=relYield*v.gYm;
+  var WP=v.gETa>0?Ya/(10*v.gETa):null;
+  var _o={spacing:spacing,LF:LF,ecDrain:ecDrain,deficit:deficit,relLoss:relLoss,
+    relYield:relYield,Ya:Ya,WP:WP,inputs:v};
+  if(!finiteState(_o)){state.drain=null;lines("outDrain",nonFiniteLines());drawYield(null);return;}state.drain=_o;
+  lines("outDrain",[
+   L("تباعد مصارف Hooghoudt مبسّط موسوم = ","Labelled simplified Hooghoudt spacing = ")+fmt(spacing,2)+" m",
+   "LF = "+fmt(LF*100,1)+" %"+(ecDrain===null?"":" · EC_drain ≈ "+fmt(ecDrain,2)+" dS/m"),
+   L("نقص ET = ","ET deficit = ")+fmt(deficit*100,1)+" % · "+L("نقص غلة نسبي = ","relative yield loss = ")+fmt(Math.min(relLoss,1)*100,1)+(relLoss>1?L(" (النموذج الخطي الخام "+fmt(relLoss*100,0)+"% — مقصوص عند 100%)"," (raw linear model "+fmt(relLoss*100,0)+"% — capped at 100%)"):"")+
+     " % · Ya = "+fmt(Ya,0)+" kg/ha · WP = "+fmt(WP,3)+" kg/m³"]);
+  drawYield(state.drain);}
+
+/* ---------- Charts (canvas, RTL-safe: plot area LTR) ---------- */
+function chartCtx(id){var cv=$(id);if(!cv)return null;
+  var r=cv.getBoundingClientRect();
+  var w=Math.max(r.width,280),h=260,dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=w*dpr;cv.height=h*dpr;
+  var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.font="12px 'Segoe UI',Tahoma,Arial";ctx.fillStyle="#9fc3dd";
+  return{ctx:ctx,w:w,h:h};}
+function axes(c,x0,y0,x1,y1,ymax,unit,ymin){var ctx=c.ctx;
+  ctx.strokeStyle="rgba(56,225,255,.35)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0,y1);ctx.lineTo(x1,y1);ctx.stroke();
+  ctx.fillStyle="#9fc3dd";ctx.textAlign="left";
+  ctx.fillText(fmt(ymax,ymax<10?2:0)+" "+unit,4,y0+4);
+  ctx.fillText(fmt(ymin===undefined?0:ymin,(ymin!==undefined&&Math.abs(ymin)<10)?2:0),4,y1);}
+function drawBars(id,items,unit){var c=chartCtx(id);if(!c)return;
+  if(!items.length){c.ctx.textAlign="center";c.ctx.fillText(L("لا بيانات صالحة","No valid data"),c.w/2,c.h/2);return;}
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34;
+  var vmax=Math.max.apply(null,items.map(function(i){return i.val;}).concat([0]));
+  var vmin=Math.min.apply(null,items.map(function(i){return i.val;}).concat([0]));
+  var span=Math.max(vmax-vmin,1e-9);vmax+=span*0.15;vmin-=span*0.15;span=vmax-vmin;
+  axes(c,x0,y0,x1,y1,vmax,unit||"",vmin);
+  function YB(v){return y1-(v-vmin)/span*(y1-y0);}
+  c.ctx.strokeStyle="rgba(234,246,255,.55)";c.ctx.beginPath();
+  c.ctx.moveTo(x0,YB(0));c.ctx.lineTo(x1,YB(0));c.ctx.stroke();
+  var bw=(x1-x0)/items.length;
+  items.forEach(function(it,i){var x=x0+i*bw+bw*0.18;
+    var yTop=YB(Math.max(it.val,0)),yBot=YB(Math.min(it.val,0));
+    c.ctx.fillStyle=it.c;c.ctx.globalAlpha=0.85;
+    c.ctx.fillRect(x,yTop,bw*0.64,Math.max(yBot-yTop,1));c.ctx.globalAlpha=1;
+    c.ctx.fillStyle="#eaf6ff";c.ctx.textAlign="center";
+    var labX=Math.max(x0+18,Math.min(x+bw*0.32,x1-18));
+    c.ctx.fillText(fmt(it.val,2),labX,it.val>=0?Math.max(yTop-4,12):Math.min(yBot+13,y1-2));
+    c.ctx.fillStyle="#9fc3dd";c.ctx.fillText(it.lab,labX,y1+16);});}
+function drawKc(crop){var c=chartCtx("chCrop");if(!c)return;
+  var ini=Number($("cKcIni").value),mid=Number($("cKcMid").value),end=Number($("cKcEnd").value);
+  if(![ini,mid,end].every(isFinite)||!crop){c.ctx.textAlign="center";
+    c.ctx.fillText(L("لا بيانات صالحة","No valid data"),c.w/2,c.h/2);return;}
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34;
+  var ymax=Math.max(ini,mid,end,1)*1.2;
+  axes(c,x0,y0,x1,y1,ymax,"Kc");
+  var pts=[[0,ini],[0.25,ini],[0.5,mid],[0.75,mid],[1,end]];
+  var stageX={ini:0.125,dev:0.375,mid:0.625,late:0.875};
+  var prog=Number($("cProg").value);
+  var curX=crop.stage==="ini"?0.25*prog:crop.stage==="dev"?0.25+0.25*prog:
+           crop.stage==="mid"?0.5+0.25*prog:0.75+0.25*prog;
+  function X(f){return x0+f*(x1-x0);}function Y(v){return y1-v/ymax*(y1-y0);}
+  c.ctx.strokeStyle="#34ffb2";c.ctx.lineWidth=2.5;c.ctx.beginPath();
+  pts.forEach(function(p,i){if(i===0)c.ctx.moveTo(X(p[0]),Y(p[1]));else c.ctx.lineTo(X(p[0]),Y(p[1]));});
+  c.ctx.stroke();
+  c.ctx.fillStyle="#ffd166";c.ctx.beginPath();c.ctx.arc(X(curX),Y(crop.Kc),5,0,6.283);c.ctx.fill();
+  c.ctx.fillStyle="#eaf6ff";c.ctx.textAlign="center";
+  c.ctx.fillText("Kc="+fmt(crop.Kc,3),Math.max(x0+24,Math.min(X(curX),x1-24)),Math.max(Y(crop.Kc)-10,12));
+  c.ctx.fillStyle="#9fc3dd";
+  [L("ابتدائية","ini"),L("تطور","dev"),L("وسطى","mid"),L("متأخرة","late")].forEach(function(s,i){
+    c.ctx.fillText(s,X(0.125+i*0.25),y1+16);});}
+function drawSoil(soil){var c=chartCtx("chSoil");if(!c)return;
+  if(!soil){c.ctx.textAlign="center";c.ctx.fillText(L("لا بيانات صالحة","No valid data"),c.w/2,c.h/2);return;}
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34,ymax=soil.TAW*1.1;
+  axes(c,x0,y0,x1,y1,ymax,"mm");
+  function X(d){return x0+(d-1)/Math.max(soil.series.length-1,1)*(x1-x0);}
+  function Y(v){return y1-v/ymax*(y1-y0);}
+  [[soil.RAW,"#ffd166","RAW"],[soil.TAW,"#ff7b7b","TAW"]].forEach(function(ln){
+    c.ctx.strokeStyle=ln[1];c.ctx.setLineDash([5,4]);c.ctx.beginPath();
+    c.ctx.moveTo(x0,Y(ln[0]));c.ctx.lineTo(x1,Y(ln[0]));c.ctx.stroke();c.ctx.setLineDash([]);
+    c.ctx.fillStyle=ln[1];c.ctx.textAlign="left";c.ctx.fillText(ln[2],x0+4,Y(ln[0])-4);});
+  c.ctx.strokeStyle="#38e1ff";c.ctx.lineWidth=2.5;c.ctx.beginPath();
+  soil.series.forEach(function(p,i){if(i===0)c.ctx.moveTo(X(p.day),Y(p.Dr));else c.ctx.lineTo(X(p.day),Y(p.Dr));});
+  c.ctx.stroke();
+  c.ctx.fillStyle="#34ffb2";
+  soil.series.forEach(function(p){if(p.irr>0){c.ctx.beginPath();c.ctx.arc(X(p.day),Y(0),4,0,6.283);c.ctx.fill();}});
+  if(soil.series.length===1){c.ctx.fillStyle="#38e1ff";c.ctx.beginPath();
+    c.ctx.arc(X(1),Y(soil.series[0].Dr),5,0,6.283);c.ctx.fill();}
+  c.ctx.fillStyle="#9fc3dd";c.ctx.textAlign="center";
+  c.ctx.fillText(L("يوم 1","day 1"),X(1)+16,y1+16);
+  if(soil.series.length>1)
+    c.ctx.fillText(L("يوم ","day ")+soil.series.length,Math.min(X(soil.series.length),x1-24),y1+16);}
+function drawMeas(id,obj,unit){var c=chartCtx(id);if(!c)return;
+  if(!obj){c.ctx.textAlign="center";c.ctx.fillText(L("لا بيانات صالحة","No valid data"),c.w/2,c.h/2);return;}
+  var vals=obj.meas,uni=obj.uni;
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34;
+  var ymax=Math.max.apply(null,vals.concat([uni.mean,1e-9]))*1.15;
+  axes(c,x0,y0,x1,y1,ymax,unit);
+  var bw=(x1-x0)/vals.length;
+  vals.forEach(function(v,i){var bh=v/ymax*(y1-y0);
+    c.ctx.fillStyle="#38e1ff";c.ctx.globalAlpha=0.8;
+    c.ctx.fillRect(x0+i*bw+bw*0.15,y1-bh,bw*0.7,bh);c.ctx.globalAlpha=1;});
+  function hline(v,col,lab){var y=y1-v/ymax*(y1-y0);
+    c.ctx.strokeStyle=col;c.ctx.setLineDash([5,4]);c.ctx.beginPath();
+    c.ctx.moveTo(x0,y);c.ctx.lineTo(x1,y);c.ctx.stroke();c.ctx.setLineDash([]);
+    c.ctx.fillStyle=col;c.ctx.textAlign="left";c.ctx.fillText(lab,x0+4,Math.max(y-4,12));}
+  hline(uni.mean,"#34ffb2",L("متوسط ","mean ")+fmt(uni.mean,2));
+  if(obj.uni&&obj.uni.lowQ!==undefined&&id==="chDrip")
+    hline(uni.lowQ,"#ffd166",L("ربع أدنى ","low-q ")+fmt(uni.lowQ,2));}
+function drawYield(drain){var c=chartCtx("chDrain");if(!c)return;
+  if(!drain){c.ctx.textAlign="center";c.ctx.fillText(L("لا بيانات صالحة","No valid data"),c.w/2,c.h/2);return;}
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34;
+  axes(c,x0,y0,x1,y1,100,"% Ya/Ym");
+  function X(f){return x0+f*(x1-x0);}function Y(v){return y1-v/100*(y1-y0);}
+  var Ky=drain.inputs.gKy;
+  var xEnd=Ky>0?Math.min(1,1/Ky):1;
+  c.ctx.strokeStyle="#34ffb2";c.ctx.lineWidth=2.5;c.ctx.beginPath();
+  c.ctx.moveTo(X(0),Y(100));c.ctx.lineTo(X(xEnd),Y(Math.max(0,100*(1-Ky*xEnd))));c.ctx.stroke();
+  c.ctx.fillStyle="#ffd166";c.ctx.beginPath();
+  c.ctx.arc(X(drain.deficit),Y(drain.relYield*100),5,0,6.283);c.ctx.fill();
+  c.ctx.fillStyle="#9fc3dd";c.ctx.textAlign="center";
+  c.ctx.fillText(L("نقص ET ‏0%","ET deficit 0%"),X(0)+30,y1+16);
+  c.ctx.fillText("100%",X(1)-16,y1+16);}
+function drawCsv(csv){var c=chartCtx("chCsv");if(!c)return;
+  if(!csv||!csv.rows.length){c.ctx.textAlign="center";
+    c.ctx.fillText(L("لا بيانات CSV صالحة","No valid CSV data"),c.w/2,c.h/2);return;}
+  var x0=54,y0=18,x1=c.w-14,y1=c.h-34;
+  var vmax=Math.max.apply(null,csv.rows.map(function(r){return r.ET0;}).concat([0]));
+  var vmin=Math.min.apply(null,csv.rows.map(function(r){return r.ET0;}).concat([0]));
+  var span=Math.max(vmax-vmin,1e-9);vmax+=span*0.15;vmin-=span*0.15;span=vmax-vmin;
+  axes(c,x0,y0,x1,y1,vmax,"mm/day",vmin);
+  function YC(v){return y1-(v-vmin)/span*(y1-y0);}
+  var bw=(x1-x0)/csv.rows.length;
+  csv.rows.forEach(function(r,i){
+    c.ctx.fillStyle="#ffd166";c.ctx.globalAlpha=0.85;
+    c.ctx.fillRect(x0+i*bw+bw*0.15,YC(Math.max(r.ET0,0)),Math.max(bw*0.7,1),
+      Math.max(YC(Math.min(r.ET0,0))-YC(Math.max(r.ET0,0)),1));c.ctx.globalAlpha=1;});
+  c.ctx.strokeStyle="rgba(234,246,255,.55)";c.ctx.beginPath();
+  c.ctx.moveTo(x0,YC(0));c.ctx.lineTo(x1,YC(0));c.ctx.stroke();
+  c.ctx.strokeStyle="#34ffb2";c.ctx.setLineDash([5,4]);c.ctx.beginPath();
+  c.ctx.moveTo(x0,YC(csv.meanET0));c.ctx.lineTo(x1,YC(csv.meanET0));c.ctx.stroke();c.ctx.setLineDash([]);
+  c.ctx.fillStyle="#34ffb2";c.ctx.textAlign="left";
+  c.ctx.fillText(L("متوسط ","mean ")+fmt(csv.meanET0,2),x0+4,Math.max(YC(csv.meanET0)-4,12));
+  c.ctx.fillStyle="#9fc3dd";c.ctx.textAlign="center";
+  c.ctx.fillText(csv.rows[0].date,x0+34,y1+16);
+  c.ctx.fillText(csv.rows[csv.rows.length-1].date,x1-34,y1+16);}
+
+/* ---------- Dashboard: 18 KPIs ---------- */
+function kpiDefs(){return[
+ {ar:"ET0 مرجعي",en:"Reference ET0",unit:"mm/day",get:function(){return state.et0?state.et0.ET0:null;},d:2},
+ {ar:"إشعاع صافٍ Rn",en:"Net radiation Rn",unit:"MJ/m²/day",get:function(){return state.et0?state.et0.Rn:null;},d:2},
+ {ar:"عجز ضغط بخار VPD",en:"Vapour pressure deficit",unit:"kPa",get:function(){return state.et0?state.et0.vpd:null;},d:2},
+ {ar:"ETc محصول",en:"Crop ETc",unit:"mm/day",get:function(){return state.crop?state.crop.ETc:null;},d:2},
+ {ar:"احتياج صافٍ NIR",en:"Net requirement NIR",unit:"mm/day",get:function(){return state.crop?state.crop.NIR:null;},d:2},
+ {ar:"احتياج إجمالي GIR",en:"Gross requirement GIR",unit:"mm/day",get:function(){return state.crop?state.crop.GIR:null;},d:2},
+ {ar:"متطلب غسيل LR",en:"Leaching requirement LR",unit:"%",get:function(){return state.crop?state.crop.LR*100:null;},d:1},
+ {ar:"ماء متاح كلي TAW",en:"Total available water TAW",unit:"mm",get:function(){return state.soil?state.soil.TAW:null;},d:0},
+ {ar:"ماء متاح بسهولة RAW",en:"Readily available water RAW",unit:"mm",get:function(){return state.soil?state.soil.RAW:null;},d:0},
+ {ar:"فاصل ري تقريبي",en:"Approx. irrigation interval",unit:"day",get:function(){return state.soil?state.soil.interval:null;},d:1},
+ {ar:"تصريف منقّط q",en:"Emitter discharge q",unit:"L/h",get:function(){return state.drip?state.drip.q:null;},d:2},
+ {ar:"انتظام تنقيط EU",en:"Drip uniformity EU",unit:"%",get:function(){return state.drip?state.drip.uni.eu:null;},d:1},
+ {ar:"معدل ترسيب رش",en:"Sprinkler application rate",unit:"mm/h",get:function(){return state.spr?state.spr.rate:null;},d:2},
+ {ar:"انتظام رش CU",en:"Sprinkler CU",unit:"%",get:function(){return state.spr?state.spr.uni.cu:null;},d:1},
+ {ar:"رفع كلي TDH",en:"Total dynamic head TDH",unit:"m",get:function(){return state.pump?state.pump.TDH:null;},d:1},
+ {ar:"قدرة مضخة",en:"Pump power",unit:"kW",get:function(){return state.pump?state.pump.P:null;},d:2},
+ {ar:"تباعد مصارف (مبسّط موسوم)",en:"Drain spacing (simplified, labelled)",unit:"m",get:function(){return state.drain?state.drain.spacing:null;},d:1},
+ {ar:"إنتاجية ماء WP",en:"Water productivity WP",unit:"kg/m³",get:function(){return state.drain?state.drain.WP:null;},d:2}];}
+function renderKpis(){var box=$("kpis");box.innerHTML="";
+  kpiDefs().forEach(function(k){var v=k.get();
+    var d=document.createElement("div");d.className="kpi";
+    var lab=document.createElement("div");lab.className="lab";lab.textContent=lang==="ar"?k.ar:k.en;
+    var val=document.createElement("div");val.className="val";val.textContent=v===null?"—":fmt(v,k.d);
+    var un=document.createElement("div");un.className="unit";un.textContent=k.unit;
+    d.appendChild(lab);d.appendChild(val);d.appendChild(un);box.appendChild(d);
+    if(window.__glowIO)window.__glowIO.observe(d);});}
+
+/* ---------- Strict weather CSV ---------- */
+var SAMPLE_CSV="date,Tmax,Tmin,RH,wind,Rs,rain\n"+
+"2026-07-10,37.5,23.8,36,2.4,25.8,0\n"+
+"2026-07-11,38.2,24.1,34,2.6,26.1,0\n"+
+"2026-07-12,38.0,24.0,35,2.5,26.0,0\n"+
+"2026-07-13,36.8,23.5,40,2.1,24.9,0.4\n"+
+"2026-07-14,35.9,22.9,45,1.9,23.7,1.2\n"+
+"2026-07-15,37.2,23.6,38,2.3,25.4,0\n"+
+"2026-07-16,38.5,24.4,33,2.8,26.3,0\n"+
+"2026-07-17,39.0,25.0,31,3.0,26.5,0";
+function dayOfYear(y,m,d){var leap=(y%4===0&&y%100!==0)||y%400===0;
+  var md=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+  var s=d;for(var i=0;i<m-1;i++)s+=md[i];return s;}
+function analyseCsv(opts){opts=opts||{};
+  var text=String($("csvText").value).replace(/^\ufeff/,"");
+  function fail(msgAr,msgEn){state.csv=null;csvSource="none";$("csvText").setAttribute("aria-invalid","true");
+    csvNotice={bad:true,ar:"✖ "+msgAr,en:"✖ "+msgEn};
+    lines("outCsv",[{bad:lang==="ar"?csvNotice.ar:csvNotice.en}]);
+    $("csvTable").innerHTML="";drawCsv(null);renderKpis();
+    if(opts.log!==false)logEvent("رُفض CSV: "+msgAr,"CSV rejected: "+msgEn);}
+  if(text.trim()===""){state.csv=null;csvSource="none";
+    csvNotice={ar:"لا بيانات CSV — الصق بيانات أو استعد العيّنة الاصطناعية الموسومة.",
+               en:"No CSV data — paste data or restore the labelled synthetic sample."};
+    lines("outCsv",[lang==="ar"?csvNotice.ar:csvNotice.en]);
+    $("csvTable").innerHTML="";drawCsv(null);renderKpis();return;}
+  var rawLines=text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+  while(rawLines.length&&rawLines[rawLines.length-1]==="")rawLines.pop();
+  if(rawLines.length>1001)return fail("الحد الأقصى 1000 صف بيانات","maximum 1000 data rows");
+  if(rawLines.length<4)return fail("يلزم ترويسة + 3 صفوف على الأقل","header + at least 3 rows required");
+  if(rawLines[0]!=="date,Tmax,Tmin,RH,wind,Rs,rain")
+    return fail("الترويسة يجب أن تكون بالضبط date,Tmax,Tmin,RH,wind,Rs,rain","header must be exactly date,Tmax,Tmin,RH,wind,Rs,rain");
+  if(!state.et0)return fail("إعدادات الموقع في القسم 1 غير صالحة","site settings in section 1 are invalid");
+  var rows=[],prevDate=null;
+  for(var i=1;i<rawLines.length;i++){var ln=rawLines[i];
+    if(ln.indexOf('"')>=0||ln.indexOf(" ")>=0||ln.indexOf("\t")>=0)
+      return fail("الصف "+(i+1)+": اقتباس/فراغات غير مسموحة","row "+(i+1)+": quotes/spaces not allowed");
+    var p=ln.split(",");
+    if(p.length!==7)return fail("الصف "+(i+1)+": يلزم 7 أعمدة بالضبط","row "+(i+1)+": exactly 7 columns required");
+    var dm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p[0]);
+    if(!dm)return fail("الصف "+(i+1)+": تاريخ غير صالح (YYYY-MM-DD)","row "+(i+1)+": invalid date (YYYY-MM-DD)");
+    var y=+dm[1],mo=+dm[2],da=+dm[3];
+    var dt=new Date(Date.UTC(y,mo-1,da));
+    if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==da)
+      return fail("الصف "+(i+1)+": تاريخ غير موجود تقويمياً","row "+(i+1)+": non-existent calendar date");
+    if(prevDate!==null&&p[0]<=prevDate)
+      return fail("الصف "+(i+1)+": التواريخ يجب أن تتزايد بلا تكرار","row "+(i+1)+": dates must increase with no duplicates");
+    prevDate=p[0];
+    var nums=[];
+    for(var j=1;j<7;j++){
+      if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(p[j]))
+        return fail("الصف "+(i+1)+": قيمة غير رقمية «"+p[j]+"»","row "+(i+1)+": non-numeric value “"+p[j]+"”");
+      var v=Number(p[j]);
+      if(!isFinite(v))return fail("الصف "+(i+1)+": قيمة غير منتهية","row "+(i+1)+": non-finite value");
+      nums.push(v);}
+    var tmax=nums[0],tmin=nums[1],rh=nums[2],wind=nums[3],rs=nums[4],rain=nums[5];
+    if(tmax<-60||tmax>65||tmin<-70||tmin>60||tmax<tmin)
+      return fail("الصف "+(i+1)+": حرارة خارج النطاق أو Tmax<Tmin","row "+(i+1)+": temperature out of range or Tmax<Tmin");
+    if(rh<0||rh>100)return fail("الصف "+(i+1)+": RH خارج 0–100","row "+(i+1)+": RH outside 0–100");
+    if(wind<0||wind>50)return fail("الصف "+(i+1)+": wind خارج 0–50","row "+(i+1)+": wind outside 0–50");
+    if(rs<0||rs>60)return fail("الصف "+(i+1)+": Rs خارج 0–60","row "+(i+1)+": Rs outside 0–60");
+    if(rain<0||rain>500)return fail("الصف "+(i+1)+": rain خارج 0–500","row "+(i+1)+": rain outside 0–500");
+    var J=dayOfYear(y,mo,da);
+    var r=faoET0({tmax:tmax,tmin:tmin,rh:rh,u2:wind,rs:rs,sun:0,
+                  z:state.et0.inputs.wZ,lat:state.et0.inputs.wLat,J:J,alb:state.et0.inputs.wAlb});
+    rows.push({date:p[0],J:J,Tmax:tmax,Tmin:tmin,RH:rh,wind:wind,Rs:rs,rain:rain,ET0:r.ET0,Rn:r.Rn});}
+  var sumET0=rows.reduce(function(a,r){return a+r.ET0;},0);
+  var sumRain=rows.reduce(function(a,r){return a+r.rain;},0);
+  var meanET0=sumET0/rows.length;
+  var maxET0=Math.max.apply(null,rows.map(function(r){return r.ET0;}));
+  $("csvText").setAttribute("aria-invalid","false");
+  csvSource=(text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").trim()===SAMPLE_CSV.trim())?"synthetic":"user";
+  state.csv={rows:rows,sumET0:sumET0,sumRain:sumRain,meanET0:meanET0,maxET0:maxET0,source:csvSource};
+  csvNotice=null;
+  lines("outCsv",[
+   (csvSource==="synthetic"?L("عيّنة اصطناعية موسومة","Labelled synthetic sample"):L("بياناتك","Your data"))+
+     " · n = "+rows.length+" · ΣET0 = "+fmt(sumET0,2)+" mm · "+L("متوسط ET0 = ","mean ET0 = ")+fmt(meanET0,3)+
+     " mm/day · max ET0 = "+fmt(maxET0,3)+" mm/day · Σrain = "+fmt(sumRain,1)+" mm"]);
+  var tbl=document.createElement("table");
+  var head=["date","J","Tmax","Tmin","RH","wind","Rs","rain","ET0","Rn"];
+  var thead=document.createElement("thead"),htr=document.createElement("tr");
+  head.forEach(function(h){var th=document.createElement("th");th.setAttribute("scope","col");th.textContent=h;htr.appendChild(th);});
+  thead.appendChild(htr);tbl.appendChild(thead);
+  var tbody=document.createElement("tbody");
+  rows.forEach(function(r){var tr=document.createElement("tr");
+    [r.date,r.J,fmt(r.Tmax,1),fmt(r.Tmin,1),fmt(r.RH,0),fmt(r.wind,2),fmt(r.Rs,2),fmt(r.rain,1),fmt(r.ET0,3),fmt(r.Rn,2)]
+    .forEach(function(cell){var td=document.createElement("td");td.textContent=String(cell);tr.appendChild(td);});
+    tbody.appendChild(tr);});
+  tbl.appendChild(tbody);
+  $("csvTable").innerHTML="";$("csvTable").appendChild(tbl);
+  drawCsv(state.csv);renderKpis();
+  if(opts.log!==false)logEvent("حُلّل CSV طقس ("+rows.length+" صفاً، مصدر: "+(csvSource==="synthetic"?"اصطناعي موسوم":"بيانات مستخدم")+")",
+                                "Weather CSV analysed ("+rows.length+" rows, source: "+(csvSource==="synthetic"?"labelled synthetic":"user data")+")");}
+
+/* ---------- Export ---------- */
+function collectExport(){
+  function sec(o,keys){if(!o)return{valid:false};
+    var out={valid:true};keys.forEach(function(k){out[k]=o[k];});return out;}
+  return{lab:"LAB 41 — Agricultural & Irrigation Engineering Lab",
+    lab_ar:"LAB 41 — مختبر الهندسة الزراعية وهندسة الري",
+    developer:"Developer Mortada / المطور مرتضى",
+    platform:"MURTAZA ENGINEERING & TECHNOLOGY LABS",
+    exported_at:new Date().toISOString(),
+    note:"Educational only, not final irrigation design. Simplified/empirical models labelled in the lab. Values on open are labelled educational examples.",
+    csv_data_source:csvSource==="synthetic"?"labelled synthetic CSV sample":
+                csvSource==="user"?"user CSV data":"no CSV analysed",
+    units:{et0:{ET0:"mm/day",Rn:"MJ/m²/day",Rns:"MJ/m²/day",Rnl:"MJ/m²/day",Ra:"MJ/m²/day",Rso:"MJ/m²/day",Rs:"MJ/m²/day",es:"kPa",ea:"kPa",vpd:"kPa",Delta:"kPa/°C",gamma:"kPa/°C",P:"kPa",N:"h"},
+      crop:{Kc:"dimensionless",ETc:"mm/day",NIR:"mm/day",GIR:"mm/day",LR:"fraction",volHa:"m³/ha/day",volField:"m³/day"},
+      soil:{TAW:"mm",RAW:"mm",interval:"day",depthNet:"mm",KsNow:"dimensionless",totIrr:"mm",totDP:"mm",minKs:"dimensionless"},
+      drip:{q:"L/h",nEmit:"count",Qlat:"L/h",hfFull:"m",F:"dimensionless",hfLat:"m",rate:"mm/h",runtime:"h",CU:"%",EU:"%"},
+      sprinkler:{qH:"m³/h",rate:"mm/h",CU:"%",drift_labelled_empirical:"%",effRate:"mm/h",pivotTime:"h"},
+      pump:{hf:"m",vel:"m/s",TDH:"m",P:"kW",Eday:"kWh/day",costDay:"$/day",PV_labelled_simplified:"kWp",specE:"kWh/m³"},
+      drainage_yield:{spacing_labelled_simplified:"m",LF:"fraction",ecDrain:"dS/m",deficit:"fraction",relLoss:"fraction",relYield:"fraction",Ya:"kg/ha",WP:"kg/m³"},
+      csv:{sumET0:"mm",meanET0:"mm/day",maxET0:"mm/day",sumRain:"mm",n:"count"}},
+    et0:sec(state.et0,["ET0","Rn","Rns","Rnl","Ra","Rso","Rs","rsEstimated","es","ea","vpd","Delta","gamma","P","N"]),
+    crop:sec(state.crop,["Kc","stage","ETc","NIR","LR","GIR","volHa","volField"]),
+    soil:sec(state.soil,["TAW","RAW","interval","depthNet","KsNow","totIrr","totDP","minKs"]),
+    drip:state.drip?{valid:true,q:state.drip.q,nEmit:state.drip.nEmit,Qlat:state.drip.Qlat,
+      hfFull:state.drip.hfFull,F:state.drip.F,hfLat:state.drip.hfLat,rate:state.drip.rate,
+      runtime:state.drip.runtime,CU:state.drip.uni.cu,EU:state.drip.uni.eu}:{valid:false},
+    sprinkler:state.spr?{valid:true,qH:state.spr.qH,rate:state.spr.rate,CU:state.spr.uni.cu,
+      drift_labelled_empirical:state.spr.drift,effRate:state.spr.effRate,pivotTime:state.spr.pivotTime}:{valid:false},
+    pump:state.pump?{valid:true,hf:state.pump.hf,vel:state.pump.vel,TDH:state.pump.TDH,P:state.pump.P,Eday:state.pump.Eday,costDay:state.pump.costDay,PV_labelled_simplified:state.pump.PV,specE:state.pump.specE}:{valid:false},
+    drainage_yield:state.drain?{valid:true,spacing_labelled_simplified:state.drain.spacing,LF:state.drain.LF,ecDrain:state.drain.ecDrain,deficit:state.drain.deficit,relLoss:state.drain.relLoss,relYield:state.drain.relYield,Ya:state.drain.Ya,WP:state.drain.WP}:{valid:false},
+    csv:state.csv?{valid:true,source:state.csv.source,n:state.csv.rows.length,
+      sumET0:state.csv.sumET0,meanET0:state.csv.meanET0,maxET0:state.csv.maxET0,
+      sumRain:state.csv.sumRain,rows:state.csv.rows}:{valid:false}};}
+function download(name,content,type){var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function csvCell(v,isUnit){var s=(v===null||v===undefined)?"":String(v);
+  if(!isUnit&&!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)&&/^[=+\-@\t\r]/.test(s))s="'"+s;
+  if(/[",\n\r]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;}
+function exportCsv(){var ex=collectExport();
+  var rows=[["section","metric","value","unit","source"]];
+  var src=ex.csv_data_source;
+  function add(secName,obj,unitMap){var secSrc=secName==="csv"?src:"form inputs (labelled educational examples on open)";
+    if(!obj||!obj.valid){rows.push([secName,"valid","false","",secName==="csv"?"no valid CSV analysed":"inputs invalid"]);return;}
+    Object.keys(obj).forEach(function(k){if(k==="valid"||k==="rows")return;
+      rows.push([secName,k,obj[k],(unitMap&&unitMap[k])||"",secSrc]);});}
+  add("et0",ex.et0,{ET0:"mm/day",Rn:"MJ/m2/day",Rns:"MJ/m2/day",Rnl:"MJ/m2/day",Ra:"MJ/m2/day",Rso:"MJ/m2/day",Rs:"MJ/m2/day",es:"kPa",ea:"kPa",vpd:"kPa",Delta:"kPa/C",gamma:"kPa/C",P:"kPa",N:"h"});
+  add("crop",ex.crop,{ETc:"mm/day",NIR:"mm/day",GIR:"mm/day",LR:"fraction",volHa:"m3/ha/day",volField:"m3/day"});
+  add("soil",ex.soil,{TAW:"mm",RAW:"mm",interval:"day",depthNet:"mm",totIrr:"mm",totDP:"mm"});
+  add("drip",ex.drip,{q:"L/h",Qlat:"L/h",hfFull:"m",hfLat:"m",rate:"mm/h",runtime:"h",CU:"%",EU:"%"});
+  add("sprinkler",ex.sprinkler,{qH:"m3/h",rate:"mm/h",CU:"%",drift_labelled_empirical:"%",effRate:"mm/h",pivotTime:"h"});
+  add("pump",ex.pump,{hf:"m",vel:"m/s",TDH:"m",P:"kW",Eday:"kWh/day",costDay:"$/day",PV_labelled_simplified:"kWp",specE:"kWh/m3"});
+  add("drainage_yield",ex.drainage_yield,{spacing_labelled_simplified:"m",LF:"fraction",ecDrain:"dS/m",deficit:"fraction",relLoss:"fraction",relYield:"fraction",Ya:"kg/ha",WP:"kg/m3"});
+  add("csv",ex.csv,{sumET0:"mm",meanET0:"mm/day",maxET0:"mm/day",sumRain:"mm"});
+  rows.push(["meta","lab",ex.lab,"","form inputs (labelled educational examples on open)"]);
+  rows.push(["meta","developer",ex.developer,"","form inputs (labelled educational examples on open)"]);
+  rows.push(["meta","note",ex.note,"","form inputs (labelled educational examples on open)"]);
+  download("lab41-agricultural-irrigation-results.csv",
+    "\ufeff"+rows.map(function(r){return r.map(function(c,j){return csvCell(c,j===3);}).join(",");}).join("\r\n"),
+    "text/csv;charset=utf-8");
+  logEvent("صُدّرت النتائج CSV.","Results exported as CSV.");}
+function exportJson(){download("lab41-agricultural-irrigation-results.json",
+    JSON.stringify(collectExport(),null,2),"application/json");
+  logEvent("صُدّرت النتائج JSON.","Results exported as JSON.");}
+
+/* ---------- Language & render ---------- */
+function updateSabLabel(){var open=$("sabPanel").classList.contains("open");
+  var b=$("sabBtn");
+  b.setAttribute("aria-label",open?b.getAttribute(lang==="ar"?"data-aria-close-ar":"data-aria-close-en")
+                                  :b.getAttribute(lang==="ar"?"data-aria-ar":"data-aria-en"));}
+function setLang(l){lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-ar]").forEach(function(el){
+    el.textContent=l==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");});
+  document.querySelectorAll("[data-aria-ar]").forEach(function(el){
+    el.setAttribute("aria-label",l==="ar"?el.getAttribute("data-aria-ar"):el.getAttribute("data-aria-en"));});
+  document.querySelectorAll("[data-ph-ar]").forEach(function(el){
+    el.setAttribute("placeholder",l==="ar"?el.getAttribute("data-ph-ar"):el.getAttribute("data-ph-en"));});
+  $("langBtn").textContent=l==="ar"?"English":"العربية";
+  $("langBtn").setAttribute("lang",l==="ar"?"en":"ar");
+  if(window.__mzUpdateCap)window.__mzUpdateCap();
+  updateSabLabel();renderLog();renderAll();
+  if(state.csv||csvNotice)analyseCsv({log:false});
+  renderSabMsgs();renderSabSug();}
+function renderAll(){
+  calcEt0();calcCrop();calcSoil();calcDrip();calcSpr();calcPump();calcDrain();
+  renderKpis();
+  var badSecs=[];
+  [["et0",L("ET0","ET0")],["crop",L("المحصول","crop")],["soil",L("التربة","soil")],
+   ["drip",L("التنقيط","drip")],["spr",L("الرش","sprinkler")],["pump",L("المضخة","pump")],
+   ["drain",L("الصرف والغلة","drainage/yield")]].forEach(function(s){
+    if(!state[s[0]])badSecs.push(s[1]);});
+  $("errAlert").textContent=badSecs.length?
+    L("أقسام غير صالحة: ","Invalid sections: ")+badSecs.join("، "):"";}
+
+/* ---------- Sabouna AI (local KB from live data; general Q -> live endpoint) ---------- */
+var sabOpen=false,sabBusy=0,sabLog=[],sabSeq=0,sabHistory=[];
+function sabSystemText(kind){
+  if(kind==="hello")return L("أهلاً! أنا صابونة AI، من صنع المطور مرتضى. اسألني عن أي قسم في مختبر الهندسة الزراعية وهندسة الري — أجيب من بياناتك الحية — أو أي سؤال عام.",
+    "Hi! I'm Sabouna AI, made by Developer Mortada. Ask me about any section of the agricultural & irrigation engineering lab — I answer from your live data — or any general question.");
+  if(kind==="thinking")return L("صابونة تفكّر…","Sabouna is thinking…");
+  if(kind==="timeout")return L("انتهت مهلة صابونة العامة (20 ثانية) — أسئلة المختبر ما تزال تُجاب محلياً من بياناتك الحية.",
+    "Sabouna's general service timed out (20s) — lab questions are still answered locally from your live data.");
+  return L("خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر ما تزال تُجاب محلياً من بياناتك الحية.",
+    "Sabouna's general service is unavailable right now — lab questions are still answered locally from your live data.");}
+function sabEntryText(e){if(e.meta&&e.meta.system)return sabSystemText(e.meta.system);
+  if(e.meta&&e.meta.kb)return lang==="ar"?e.meta.kb.ar():e.meta.kb.en();return e.text;}
+function appendSab(e){var d=document.createElement("div");d.className="msg "+e.who;
+  d.setAttribute("data-sid",String(e.id));d.textContent=sabEntryText(e);
+  $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;}
+function sabMsg(text,who,meta){var e={id:++sabSeq,who:who,text:text,meta:meta||null};sabLog.push(e);appendSab(e);return e;}
+function setSabEntry(e,text,meta){e.text=text;e.meta=meta||null;
+  var d=$("sabMsgs").querySelector('[data-sid="'+e.id+'"]');if(d)d.textContent=sabEntryText(e);
+  $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+function renderSabMsgs(){$("sabMsgs").innerHTML="";sabLog.forEach(appendSab);}
+function live(k,fn,unit,d){return state[k]?fmt(fn(state[k]),d===undefined?3:d)+" "+unit:L("غير صالح حالياً — صحّح مدخلات القسم","currently invalid — fix section inputs");}
+var SAB_KB=[
+ {keys:["التبخر-نتح المرجعي","قيمة et0 الحالية","et0 المختبر","قيمة et0","reference et0","current et0","fao-56 et0","إشعاع صافٍ","net radiation rn","عجز ضغط البخار","vapour pressure deficit","vapor pressure deficit"],
+  ar:function(){return "قسم ET0 (FAO-56 Penman–Monteith): ET0 الحالي = "+live("et0",function(o){return o.ET0;},"mm/day")+
+    "، Rn = "+live("et0",function(o){return o.Rn;},"MJ/m²/day",2)+"، VPD = "+live("et0",function(o){return o.vpd;},"kPa",3)+
+    (state.et0&&state.et0.rsEstimated?" (Rs مقدّر من السطوع — موسوم).":".");},
+  en:function(){return "ET0 section (FAO-56 Penman–Monteith): current ET0 = "+live("et0",function(o){return o.ET0;},"mm/day")+
+    ", Rn = "+live("et0",function(o){return o.Rn;},"MJ/m²/day",2)+", VPD = "+live("et0",function(o){return o.vpd;},"kPa",3)+
+    (state.et0&&state.et0.rsEstimated?" (Rs estimated from sunshine — labelled).":".");}},
+ {keys:["احتياج المحصول","crop requirement","معامل المحصول kc","crop coefficient kc","متطلب الغسيل","leaching requirement","احتياج الري الإجمالي","gross irrigation requirement"],
+  ar:function(){return "المحصول: Kc = "+live("crop",function(o){return o.Kc;},"",3)+"، ETc = "+live("crop",function(o){return o.ETc;},"mm/day")+
+    "، NIR = "+live("crop",function(o){return o.NIR;},"mm/day")+"، LR = "+live("crop",function(o){return o.LR*100;},"%",2)+
+    "، GIR = "+live("crop",function(o){return o.GIR;},"mm/day")+".";},
+  en:function(){return "Crop: Kc = "+live("crop",function(o){return o.Kc;},"",3)+", ETc = "+live("crop",function(o){return o.ETc;},"mm/day")+
+    ", NIR = "+live("crop",function(o){return o.NIR;},"mm/day")+", LR = "+live("crop",function(o){return o.LR*100;},"%",2)+
+    ", GIR = "+live("crop",function(o){return o.GIR;},"mm/day")+".";}},
+ {keys:["موازنة ماء التربة","soil water balance","الماء المتاح الكلي","total available water","taw/raw","فاصل الري","irrigation interval","معامل إجهاد الماء","water stress coefficient"],
+  ar:function(){return "التربة: TAW = "+live("soil",function(o){return o.TAW;},"mm",1)+"، RAW = "+live("soil",function(o){return o.RAW;},"mm",1)+
+    "، فاصل تقريبي = "+live("soil",function(o){return o.interval;},"day",2)+"، Ks الحالي = "+live("soil",function(o){return o.KsNow;},"",3)+
+    ". المحاكاة بسيناريو ETc/مطر ثابتين موسوم.";},
+  en:function(){return "Soil: TAW = "+live("soil",function(o){return o.TAW;},"mm",1)+", RAW = "+live("soil",function(o){return o.RAW;},"mm",1)+
+    ", approx. interval = "+live("soil",function(o){return o.interval;},"day",2)+", current Ks = "+live("soil",function(o){return o.KsNow;},"",3)+
+    ". Simulation is a labelled constant-ETc/rain scenario.";}},
+ {keys:["انتظام التنقيط الحالي","قيمة eu الحالية","تصريف المنقّط الحالي","current drip","drip eu","emitter discharge current","انتظام التنقيط","drip uniformity","christiansen f","زمن تشغيل التنقيط","drip runtime"],
+  ar:function(){return "التنقيط: q = "+live("drip",function(o){return o.q;},"L/h")+"، فقد الخط الجانبي = "+live("drip",function(o){return o.hfLat;},"m")+
+    " (F="+live("drip",function(o){return o.F;},"",4)+")، EU = "+live("drip",function(o){return o.uni.eu;},"%",2)+
+    "، CU = "+live("drip",function(o){return o.uni.cu;},"%",2)+"، زمن تشغيل = "+live("drip",function(o){return o.runtime;},"h",2)+".";},
+  en:function(){return "Drip: q = "+live("drip",function(o){return o.q;},"L/h")+", lateral friction = "+live("drip",function(o){return o.hfLat;},"m")+
+    " (F="+live("drip",function(o){return o.F;},"",4)+"), EU = "+live("drip",function(o){return o.uni.eu;},"%",2)+
+    ", CU = "+live("drip",function(o){return o.uni.cu;},"%",2)+", runtime = "+live("drip",function(o){return o.runtime;},"h",2)+".";}},
+ {keys:["الرش والمحور","sprinkler and pivot","centre pivot","center pivot","معدل ترسيب الرش","sprinkler application rate","علب التجميع","catch-can","catch can","انجراف الرش","sprinkler drift"],
+  ar:function(){return "الرش: تصريف فوهة = "+live("spr",function(o){return o.qH;},"m³/h")+"، معدل ترسيب = "+live("spr",function(o){return o.rate;},"mm/h",2)+
+    "، CU = "+live("spr",function(o){return o.uni.cu;},"%",2)+"، انجراف تجريبي موسوم ≈ "+live("spr",function(o){return o.drift;},"%",1)+
+    "، زمن دورة محور = "+live("spr",function(o){return o.pivotTime;},"h",2)+".";},
+  en:function(){return "Sprinkler: nozzle flow = "+live("spr",function(o){return o.qH;},"m³/h")+", application rate = "+live("spr",function(o){return o.rate;},"mm/h",2)+
+    ", CU = "+live("spr",function(o){return o.uni.cu;},"%",2)+", labelled empirical drift ≈ "+live("spr",function(o){return o.drift;},"%",1)+
+    ", pivot revolution = "+live("spr",function(o){return o.pivotTime;},"h",2)+".";}},
+ {keys:["المضخة والأنبوب","pump and pipe","الرفع الديناميكي","total dynamic head","قدرة المضخة","pump power","التحجيم الشمسي","solar pump sizing","كلفة طاقة الضخ","pumping energy cost"],
+  ar:function(){return "المضخة: hf = "+live("pump",function(o){return o.hf;},"m")+"، TDH = "+live("pump",function(o){return o.TDH;},"m",2)+
+    "، قدرة = "+live("pump",function(o){return o.P;},"kW",2)+"، طاقة يومية = "+live("pump",function(o){return o.Eday;},"kWh/day",1)+
+    "، شمسي مبسّط موسوم ≈ "+live("pump",function(o){return o.PV;},"kWp",2)+".";},
+  en:function(){return "Pump: hf = "+live("pump",function(o){return o.hf;},"m")+", TDH = "+live("pump",function(o){return o.TDH;},"m",2)+
+    ", power = "+live("pump",function(o){return o.P;},"kW",2)+", daily energy = "+live("pump",function(o){return o.Eday;},"kWh/day",1)+
+    ", labelled simplified solar ≈ "+live("pump",function(o){return o.PV;},"kWp",2)+".";}},
+ {keys:["الصرف والملوحة","drainage and salinity","تباعد المصارف","drain spacing","hooghoudt","استجابة الغلة","yield response ky","إنتاجية الماء","water productivity"],
+  ar:function(){return "الصرف والغلة: تباعد Hooghoudt مبسّط موسوم = "+live("drain",function(o){return o.spacing;},"m",2)+
+    "، LF = "+live("drain",function(o){return o.LF*100;},"%",1)+"، نقص غلة نسبي = "+live("drain",function(o){return Math.min(o.relLoss,1)*100;},"%",1)+
+    "، WP = "+live("drain",function(o){return o.WP;},"kg/m³")+".";},
+  en:function(){return "Drainage & yield: labelled simplified Hooghoudt spacing = "+live("drain",function(o){return o.spacing;},"m",2)+
+    ", LF = "+live("drain",function(o){return o.LF*100;},"%",1)+", relative yield loss = "+live("drain",function(o){return Math.min(o.relLoss,1)*100;},"%",1)+
+    ", WP = "+live("drain",function(o){return o.WP;},"kg/m³")+".";}},
+ {keys:["csv الطقس","weather csv","سلسلة et0","et0 series","كيف أستخدم المختبر","how to use this lab","how do i use the lab","طريقة استخدام المختبر","استخدام المختبر","مؤشرات اللوحة","dashboard indicators","تصدير النتائج","export results","export csv","تصدير csv"],
+  ar:function(){return "الاستخدام: غيّر أي قيمة في الأقسام الثمانية فتتحدث اللوحة (18 مؤشراً) والرسوم فوراً؛ الصق CSV طقس صارم date,Tmax,Tmin,RH,wind,Rs,rain أو ارفع ملفاً؛ صدّر CSV/JSON من أعلى اللوحة. القيم عند الفتح أمثلة تعليمية موسومة والعيّنة اصطناعية موسومة."+
+    (state.csv?" سلسلة CSV الحالية: ΣET0 = "+fmt(state.csv.sumET0,2)+" mm على "+state.csv.rows.length+" يوماً.":"");},
+  en:function(){return "How to use: change any value in the eight sections and the dashboard (18 indicators) and charts update instantly; paste strict weather CSV date,Tmax,Tmin,RH,wind,Rs,rain or upload a file; export CSV/JSON from the top of the dashboard. Values on open are labelled educational examples and the sample is labelled synthetic."+
+    (state.csv?" Current CSV series: ΣET0 = "+fmt(state.csv.sumET0,2)+" mm over "+state.csv.rows.length+" days.":"");}},
+ {keys:["من صنعك","من صنع المختبر","who made you","who made this lab","المطور مرتضى","developer mortada","من هو مرتضى","who is mortada","صابونة ai","sabouna ai","من أنت يا صابونة","who are you sabouna","who are you","من أنت"],
+  ar:function(){return "أنا صابونة AI، وهذا المختبر من صنع المطور مرتضى / Developer Mortada ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS. التواصل: إنستغرام @hd34 و+17633422732 و+447576061496.";},
+  en:function(){return "I'm Sabouna AI, and this lab was made by Developer Mortada / المطور مرتضى in MURTAZA ENGINEERING & TECHNOLOGY LABS. Contact: Instagram @hd34, +17633422732, +447576061496.";}}];
+var SAB_SUG=[["ما قيمة ET0 الحالية؟","What is the current ET0 value?"],
+ ["اشرح فاصل الري وTAW/RAW","Explain irrigation interval and TAW/RAW"],
+ ["ما انتظام التنقيط EU الحالي؟","What is the current drip EU uniformity?"],
+ ["كيف أستخدم CSV الطقس؟","How do I use the weather CSV?"]];
+function renderSabSug(){$("sabSug").innerHTML="";SAB_SUG.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.textContent=lang==="ar"?s[0]:s[1];
+  b.addEventListener("click",function(){askSab(b.textContent);});$("sabSug").appendChild(b);});}
+function sabLocal(q){var t=q.toLowerCase();
+  var general=/(in general|generally|عموماً|عموما|بشكل عام|how does .* work|how do .* work|ما هو|ما هي|اشرح|explain)/.test(t);
+  var labIntent=/(current|الحالي|الحالية|المختبر|this lab|in the lab|قيمة|فاصل الري|irrigation interval|taw\/raw)/.test(t);
+  if(general&&!labIntent&&!/صابونة|sabouna|مرتضى|mortada/.test(t))return null;
+  for(var i=0;i<SAB_KB.length;i++){var kb=SAB_KB[i];
+    for(var j=0;j<kb.keys.length;j++){var key=kb.keys[j].toLowerCase();
+      if(/[a-z]/.test(key)){ /* Latin keys: word-boundary match, no substring hijack */
+        var escKey=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+        if(new RegExp("(^|[^a-z0-9])"+escKey+"([^a-z0-9]|$)").test(t))return kb;}
+      else if(t.indexOf(key)>=0)return kb;}}
+  return null;}
+function askSab(q){q=String(q||"").trim();if(!q)return;
+  var kb=sabLocal(q);
+  sabMsg(q,"me");$("sabInput").value="";
+  if(kb){sabMsg("","bot",{kb:kb});return;} /* local KB Q&A never enters server-bound history */
+  sabBusy++;
+  var thinking=sabMsg("","bot",{system:"thinking"});
+  var hist=sabHistory.slice(-10);
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+  var opts={method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:q,project:"LAB 41 — Agricultural & Irrigation Engineering Lab",lang:lang,history:hist})};
+  if(ctrl)opts.signal=ctrl.signal;
+  fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",opts)
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+  .then(function(res){if(timer)clearTimeout(timer);sabBusy=Math.max(0,sabBusy-1);
+    if(res.ok&&res.j&&res.j.reply){setSabEntry(thinking,String(res.j.reply));
+      sabHistory.push({role:"user",content:q},{role:"assistant",content:String(res.j.reply)});sabHistory=sabHistory.slice(-10);}
+    else if(res.j&&res.j.error)setSabEntry(thinking,String(res.j.error));
+    else setSabEntry(thinking,"",{system:"unavailable"});})
+  .catch(function(e){if(timer)clearTimeout(timer);sabBusy=Math.max(0,sabBusy-1);
+    setSabEntry(thinking,"",{system:(e&&e.name==="AbortError")?"timeout":"unavailable"});});}
+function toggleSab(open){sabOpen=open;$("sabPanel").classList.toggle("open",open);
+  $("sabBtn").setAttribute("aria-expanded",String(open));updateSabLabel();
+  if(open){if(!sabLog.length)sabMsg("","bot",{system:"hello"});renderSabSug();$("sabInput").focus();}}
+
+var renderQueued=false,csvQueued=false;
+function scheduleRender(){if(renderQueued)return;renderQueued=true;
+  requestAnimationFrame(function(){renderQueued=false;renderAll();});}
+function scheduleCsv(){if(csvQueued)return;csvQueued=true;
+  setTimeout(function(){csvQueued=false;if(state.csv)analyseCsv({log:false});},250);}
+/* ---------- Events & init ---------- */
+Object.keys(RULES).forEach(function(id){var el=$(id);
+  el.setAttribute("inputmode","decimal");el.setAttribute("maxlength","32");
+  el.addEventListener("input",function(){scheduleRender();
+    if(["wZ","wLat","wAlb"].indexOf(id)>=0&&state.csv)scheduleCsv();});});
+["dMeas","pMeas"].forEach(function(id){$(id).setAttribute("maxlength","4000");$(id).addEventListener("input",scheduleRender);});
+$("cStage").addEventListener("change",renderAll);
+$("langBtn").addEventListener("click",function(){setLang(lang==="ar"?"en":"ar");
+  logEvent("بُدّلت اللغة.","Language switched.");});
+$("expCsv").addEventListener("click",exportCsv);
+$("expJson").addEventListener("click",exportJson);
+$("csvRun").addEventListener("click",function(){analyseCsv();});
+$("csvSample").addEventListener("click",function(){$("csvText").value=SAMPLE_CSV;analyseCsv();});
+$("csvClear").addEventListener("click",function(){$("csvText").value="";state.csv=null;csvSource="none";
+  csvNotice={ar:"لا بيانات CSV — الصق بيانات أو استعد العيّنة الاصطناعية الموسومة.",
+             en:"No CSV data — paste data or restore the labelled synthetic sample."};
+  lines("outCsv",[lang==="ar"?csvNotice.ar:csvNotice.en]);
+  $("csvTable").innerHTML="";drawCsv(null);renderAll();logEvent("مُسح CSV.","CSV cleared.");});
+$("csvText").addEventListener("input",function(){
+  state.csv=null;csvSource="none";
+  csvNotice={ar:"عُدّلت بيانات CSV — مُسحت النتائج السابقة؛ اضغط «تحليل CSV» لإعادة التحليل.",
+             en:"CSV data edited — previous results cleared; press “Analyse CSV” to re-analyse."};
+  lines("outCsv",[lang==="ar"?csvNotice.ar:csvNotice.en]);
+  $("csvTable").innerHTML="";drawCsv(null);renderKpis();});
+$("csvFile").addEventListener("change",function(){var f=$("csvFile").files[0];if(!f)return;
+  if(f.size>1024*1024){csvNotice={bad:true,
+      ar:"✖ الملف أكبر من 1MB — رُفض ولم تتغير البيانات السابقة.",
+      en:"✖ File larger than 1MB — rejected, previous data unchanged."};
+    lines("outCsv",[{bad:lang==="ar"?csvNotice.ar:csvNotice.en}]);
+    logEvent("رُفض ملف CSV أكبر من 1MB.","CSV file over 1MB rejected.");return;}
+  var rd=new FileReader();
+  rd.onload=function(){$("csvText").value=String(rd.result||"");analyseCsv();};
+  rd.onerror=function(){csvNotice={bad:true,ar:"✖ فشلت قراءة الملف — البيانات السابقة باقية.",
+      en:"✖ File read failed — previous data kept."};
+    lines("outCsv",[{bad:lang==="ar"?csvNotice.ar:csvNotice.en}]);};
+  rd.readAsText(f);});
+$("sabBtn").addEventListener("click",function(){toggleSab(!sabOpen);});
+$("sabClose").addEventListener("click",function(){toggleSab(false);$("sabBtn").focus();});
+$("sabSend").addEventListener("click",function(){askSab($("sabInput").value);});
+$("sabInput").addEventListener("keydown",function(e){if(e.key==="Enter")askSab($("sabInput").value);});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&sabOpen){toggleSab(false);$("sabBtn").focus();return;}
+  if(e.key==="Tab"&&sabOpen){var f=Array.prototype.slice.call(
+      $("sabPanel").querySelectorAll("button,input")).filter(function(el){return !el.disabled;});
+    if(!f.length)return;var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+var sabReducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sabEyes(e){if(sabReducedMotion)return;var r=$("sabBtn").getBoundingClientRect();
+  var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.max(Math.hypot(dx,dy),1);
+  var px=Math.max(-3,Math.min(3,dx/m*3)),py=Math.max(-3,Math.min(3,dy/m*3));
+  document.querySelectorAll("#sabBtn .pupil").forEach(function(p){p.style.transform="translate("+px+"px,"+py+"px)";});}
+document.addEventListener("pointermove",sabEyes,{passive:true});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches[0])sabEyes(e.touches[0]);},{passive:true});
+document.addEventListener("touchstart",function(e){if(e.touches&&e.touches[0])sabEyes(e.touches[0]);},{passive:true});
+if(typeof IntersectionObserver!=="undefined"){
+  var glowIO=new IntersectionObserver(function(entries){entries.forEach(function(en){
+    en.target.classList.toggle("mz-offscreen",!en.isIntersecting);});},{rootMargin:"80px"});
+  window.__glowIO=glowIO;
+  document.querySelectorAll(".card,.kpi").forEach(function(el){glowIO.observe(el);});}
+var resizeT=null;window.addEventListener("resize",function(){clearTimeout(resizeT);
+  resizeT=setTimeout(function(){renderAll();drawCsv(state.csv);},180);});
+$("csvText").value=SAMPLE_CSV;csvSource="synthetic";
+logEvent("فُتح المختبر بقيم أمثلة تعليمية موسومة وعيّنة CSV اصطناعية موسومة.","Lab opened with labelled educational example values and labelled synthetic CSV sample.");
+renderAll();analyseCsv({log:false});renderSabSug();
+</script>
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="network";
+var CAP_AR="مختبر ري حي · ماء · محصول · تنقيط · رش",CAP_EN="LIVE IRRIGATION LAB · WATER · CROP · DRIP · SPRINKLER";
+function capText(){return document.documentElement.lang==="ar"?CAP_AR:CAP_EN;}
+window.__mzUpdateCap=function(){var c=document.querySelector(".mz-scene .mz-cap");if(c)c.textContent=capText();};
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var h1=document.querySelector("header.hero h1, .hero h1");
+  var host=h1||document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+capText()+'</div>';
+  if(host.tagName==="H1"&&host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);} /* scene in first phone screen, right after H1 */
+  else if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true,sceneVisible=true;
+if(typeof IntersectionObserver!=="undefined"&&cv.parentNode){
+  var sceneIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){sceneVisible=en.isIntersecting;});
+    if(sceneVisible)startScene();
+    else{running=false;cancelAnimationFrame(raf);}},{rootMargin:"120px"});
+  sceneIO.observe(cv.parentNode);}
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,innerWidth<=640?1.5:2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=6;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=10;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?6:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowBlur=0;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+function loop(){if(!running||!sceneVisible)return;t+=.016;draw();raf=requestAnimationFrame(loop);}
+resize();var mzResizeT=null;
+addEventListener("resize",function(){clearTimeout(mzResizeT);
+  mzResizeT=setTimeout(function(){resize();if(reduced)draw();},150);}); /* debounced */
+function startScene(){if(reduced){running=false;cancelAnimationFrame(raf);t=1.2;draw();}
+  else if(!running&&sceneVisible){running=true;loop();}}
+if(reduced){running=false;t=1.2;draw();}
+else loop();
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){running=false;cancelAnimationFrame(raf);}
+  else startScene();});
+if(window.matchMedia){var smq=matchMedia("(prefers-reduced-motion: reduce)");
+  if(smq.addEventListener)smq.addEventListener("change",function(e){
+    reduced=e.matches;startScene();});}
+})();
+</script>
+</body>
+</html>

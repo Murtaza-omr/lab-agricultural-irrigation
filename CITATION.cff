@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 41 — Agricultural & Irrigation Engineering Lab"
+abstract: "Interactive bilingual university lab: full FAO-56 Penman-Monteith ET0 with labelled Angstrom Rs estimation, staged Kc crop requirement with leaching requirement, soil-water TAW/RAW balance with daily simulation and Ks, drip emitter/Hazen-Williams/Christiansen EU-CU, sprinkler and centre pivot with labelled empirical drift, pump TDH/energy with labelled simplified solar sizing, labelled simplified Hooghoudt drainage, FAO Ky yield response and water productivity, and strict daily-weather CSV ET0 series. Educational labelled simplified/empirical models with documented limits; not final irrigation design, field scheduling, or code compliance."
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-27"
+url: "https://murtaza-omr.github.io/lab-agricultural-irrigation/"
+repository-code: "https://github.com/Murtaza-omr/lab-agricultural-irrigation"
+license: MIT
+keywords:
+  - agricultural engineering
+  - irrigation engineering
+  - FAO-56 Penman-Monteith ET0
+  - drip sprinkler centre pivot
+  - soil water balance drainage Hooghoudt
+  - yield response Ky water productivity
+  - MURTAZA ENGINEERING & TECHNOLOGY LABS
